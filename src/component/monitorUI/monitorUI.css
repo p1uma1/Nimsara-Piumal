@@ -81,6 +81,11 @@ span {
   overflow: hidden;
 }
 
+/*
+--------------
+left side animation
+--------------
+*/
 .column-1 {
   height: 413.26px;
   display: flex;
@@ -89,6 +94,12 @@ span {
   border-color: white;
 
 }
+
+/*
+------------------
+Middle
+----------------
+*/
 .column-2 {
   display: flex;
   flex-direction: row;
@@ -249,4 +260,23 @@ bottom navbar styles
   height: 14px;
 
   fill: currentColor;
+}
+
+
+/*
+Canvas inside columnn 1
+*/
+.canvas-container {
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+}
+
+.monitor-canvas {
+  width: 150%;
+  height: 150%;
+
+  display: block;
+  background: aqua;
 }

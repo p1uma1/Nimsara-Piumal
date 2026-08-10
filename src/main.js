@@ -12,6 +12,7 @@ import { createWindow } from "./world/createWindow.js";
 import { makeVisible } from "./assets/utils.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
 import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
+import { setupMoon } from "./monitor-screen.js";
 
 
 
@@ -163,6 +164,12 @@ const {
   monitorLight,
   monitorUI,
 } = initialize();
+
+  renderer.render(scene, camera);
+  cssRenderer.render(scene, camera);
+requestAnimationFrame(() => {
+  setupMoon(monitorUI);
+}); //rotating moon indside html element
 
 const clock = new THREE.Clock();
 const raycaster = new THREE.Raycaster();
