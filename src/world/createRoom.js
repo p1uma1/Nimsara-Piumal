@@ -6,7 +6,7 @@ export function createRoom() {
 
   const wallMaterial = new THREE.MeshStandardMaterial({
     // color: 0x151515,
-    color: 0xfff515,
+    color: 0xfff515, //debug color
     roughness: 0.95,
     metalness: 0.05,
   });
