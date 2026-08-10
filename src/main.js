@@ -98,7 +98,7 @@ function initialize() {
   // Lighting
   const ambientLight = new THREE.AmbientLight(
     0x76859c,
-    0.4
+    0.7
   );
 
   scene.add(ambientLight);
