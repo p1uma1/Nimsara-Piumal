@@ -1,0 +1,112 @@
+/* components/MonitorUI.css */
+
+
+.monitor-nav {
+  display: flex;
+  gap: 12px;
+}
+
+.monitor-ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #030303;
+  color: white;
+  width: 800px;
+  aspect-ratio: 3.62 / 1.87;
+  opacity: 1;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.projects-page::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 75%
+  );
+
+  transform: translateX(-100%);
+
+  animation: shine 6s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+.monitor-ui.visible {
+  opacity: 1;
+
+}
+
+.projects-page {
+
+  display: grid;
+
+  grid-template-columns:
+    1fr
+    3fr
+    4fr
+    0.5fr
+    60px;
+
+  overflow: hidden;
+}
+
+.column-1 {
+  height: 413.26px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-color: white;
+
+}
+.column-2 {
+  display: flex;
+  height: 413.26px;
+  justify-content: center;
+  padding-top: 100px;
+  border-color: white;
+  border-width: 2px;
+
+}
+.column-3 {
+  overflow-y: auto;
+}
+
+.logo{
+  
+}
+
+.projects-grid {
+  display: grid;
+
+  max-height: 413.26px;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  grid-template-rows:
+    repeat(10, 100px);
+}
+
+.project{
+  border: 1px solid white;
+}
