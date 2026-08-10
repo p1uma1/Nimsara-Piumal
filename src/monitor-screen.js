@@ -5,10 +5,10 @@ import * as THREE from "three";
 
 
 function initialize(root) {
-      const parent = root.querySelector(".canvas-container");
+    const parent = root.querySelector(".canvas-container");
     const canvas = root.querySelector(".monitor-canvas");
 
-    console.log("parent :",parent)
+    console.log("parent :", parent)
 
     const width = parent.clientWidth;
     const height = parent.clientHeight;
@@ -27,7 +27,7 @@ function initialize(root) {
 
     const aspect = width / height;
 
-    const viewHeight = 2;
+    const viewHeight = 1;
     const viewWidth = viewHeight * aspect;
 
     const camera = new THREE.OrthographicCamera(
@@ -41,40 +41,41 @@ function initialize(root) {
 
     camera.position.z = 5;
 
+    renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
     const radius = viewHeight / 2;
+
+    // 1. Create a texture loader
+    const textureLoader = new THREE.TextureLoader();
+
+    // 2. Load your image file
+    const myTexture = textureLoader.load('moon.jpg');
+
+    const bumpTexture = textureLoader.load('moon_bump.jpeg');
 
     const sphere = new THREE.Mesh(
         new THREE.SphereGeometry(radius, 64, 64),
         new THREE.MeshStandardMaterial({
-            color: 0x00ffff,
-            roughness: 0.4
+            map: myTexture,
+            bumpMap: bumpTexture,
+             bumpScale: 0.02,
+                roughness: 1.0,
+    metalness: 0.0
         })
     );
-
-    const test = new THREE.Mesh(
-    new THREE.SphereGeometry(radius, 64, 64),
-    new THREE.MeshBasicMaterial({
-        color: 0xffff00,
-        side: THREE.DoubleSide
-    })
-);
-
-test.position.set(0, 0, 0);
-
-scene.add(test);
+    sphere.castShadow = true;
+sphere.receiveShadow = true;
 
     sphere.position.x = -viewWidth / 2;
 
     scene.add(sphere);
 
-    const light = new THREE.DirectionalLight(
-        0xffffff,
-        3
-    );
+    const light = new THREE.DirectionalLight(0xffffff, 3);
+light.position.set(4, 0, -2);
+scene.add(light);
 
-    light.position.set(2, 3, 5);
 
-    scene.add(light);
 
     const ambientLight =
         new THREE.AmbientLight(0xffffff, 0.4);
@@ -122,7 +123,7 @@ export function setupMoon(root) {
         renderer,
     } = initialize(root);
     renderer.setAnimationLoop(() => {
-        sphere.rotateZ(0.01);
+        sphere.rotateY(0.002);
         renderer.render(scene, camera);
     });
 }

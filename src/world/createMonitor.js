@@ -14,7 +14,8 @@ export function createMonitor() {
     color: 0x07111a,
     emissive: 0x0b2940,
     emissiveIntensity: 2,
-    roughness: 0.25,
+    metalness: 0.8,
+    roughness: 0,
   });
 
   const frame = new THREE.Mesh(

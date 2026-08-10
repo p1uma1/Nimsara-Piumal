@@ -1,5 +1,19 @@
 /* components/MonitorUI.css */
 
+:root {
+    --bg-main: #0a0a0a;
+    --bg-panel: #060606;
+    --bg-elevated: #151a22;
+
+    --border-soft: #3a3a3a;
+    --border-strong: #9c9c9c;
+
+    --text-main: #e8edf2;
+    --text-muted: #89929e;
+    --text-dim: #555e69;
+
+    --accent: #9db7c8;
+}
 
 .monitor-nav {
   display: flex;
@@ -15,8 +29,8 @@ span {
   position: absolute;
   top: 0;
   left: 0;
-  background: #030303;
-  color: white;
+  background: var(--bg-main);
+  color: var(--text-main);
   width: 800px;
   aspect-ratio: 3.62 / 1.87;
   opacity: 1;
@@ -124,20 +138,42 @@ Middle
   align-items: center;
   height: 260px;
   width: 130px;
-  border: #414141 solid 0.5px;
+  border: var(--border-soft) solid 1px;
+  border-left: none;
   border-top-right-radius: 130px;
   border-bottom-right-radius: 130px;
 }
 
 .inner-border {
-  height: 100px;
-  width: 50px;
-  border: #414141 solid 5px;
+  height: 160px;
+  width: 80px;
+  border: var(--border-strong) solid 7px;
   border-left: none;
-  border-top-right-radius: 50px;
-  border-bottom-right-radius: 50px;
+  border-top-right-radius: 80px;
+  border-bottom-right-radius: 80px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-main);
 }
+.inner-border::before {
+  content: "";
+  position: absolute;
 
+  left: 0;
+  top: 125px;
+  bottom: 125px;
+
+  width: 20px;
+
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.5),
+    transparent
+  );
+
+  pointer-events: none;
+}
 .projects-grid {
   display: grid;
 
@@ -154,6 +190,9 @@ Middle
   border: 0.5px solid rgb(57, 57, 57);
   overflow: hidden;
 }
+.projects-bottom{
+  /* margin-bottom: 5px; */
+}
 img {
   max-width: 100%;
   height: auto;
@@ -168,6 +207,7 @@ img {
   font-size: x-large;
   color: #414141;
   font-weight: bolder;
+  border: 0.5px solid rgb(57, 57, 57);
 }
 
 
@@ -212,8 +252,8 @@ bottom navbar styles
   left: 0;
 
   width: 100%;
-  height: 20px;
-  background-color: #03030388;
+  height: 25px;
+  background-color: var(--bg-panel);
 
   z-index: 100;
 
@@ -222,6 +262,7 @@ bottom navbar styles
   align-items: center;
 
   padding: 5px 5px;
+  padding-bottom: 5px;
   box-sizing: border-box;
 
   font-size: 12px;
@@ -267,16 +308,22 @@ bottom navbar styles
 Canvas inside columnn 1
 */
 .canvas-container {
-  width: 100%;
-  height: 100%;
-
-  overflow: visible;
+  display: flex;
+  width: 80%;
+  height: 80%;
+  align-items: center;
+    border-top-right-radius: 50%;
+  border-bottom-right-radius: 50%;
+  overflow:hidden;
 }
 
 .monitor-canvas {
-  width: 150%;
-  height: 150%;
+    /* width: 100%;
+  height: 100%; */
+  border-top-right-radius: 50%;
+  border-bottom-right-radius: 50%;
+  background-color: var(--bg-main);
 
   display: block;
-  background: aqua;
+  /* background: aqua; */
 }
