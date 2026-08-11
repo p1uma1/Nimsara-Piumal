@@ -102,6 +102,14 @@ function initialize() {
   );
 
   scene.add(ambientLight);
+  // const pointLight = new THREE.PointLight(
+  //   0x76859c,
+  //   0.7,
+  //       3.6,
+  //   1.8
+  // );
+  // scene.add(pointLight)
+  // pointLight.position.set(0,0,-30)
 
   const monitorLight = new THREE.RectAreaLight(
     0x5fa8d3,

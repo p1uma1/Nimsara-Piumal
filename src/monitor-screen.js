@@ -20,7 +20,7 @@ function initialize(root) {
         antialias: true
     });
 
-    renderer.setSize(width, height);
+    renderer.setSize(width, height,false);
     renderer.setPixelRatio(
         Math.min(window.devicePixelRatio, 2)
     );
