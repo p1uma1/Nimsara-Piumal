@@ -12,6 +12,8 @@ import { makeVisible } from "./assets/utils.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
 import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createTreeMaterial } from "three/examples/jsm/generators/TreeGenerator.js";
+import { createTableMoon } from "./world/createTableMoon.js";
 
 
 const monitorCamera = {
@@ -44,18 +46,17 @@ export async function initialize() {
   let moonObject = null; 
 
   loader.load(
-    "/models/moon_small.glb",
-    (gltf) => {
-      const moon = gltf.scene;
+  "/models/moon_small.glb",
+  (gltf) => {
+    const moon = gltf.scene;
 
-      moon.scale.set(0.6, 0.6, 0.6);
-      moon.position.set(-4, 5, -7);
-      
+    moon.scale.set(0.6, 0.6, 0.6);
+    moon.position.set(-4, 5, -7);
 
-      scene.add(moon);
-      moonObject = moon;
-    }
-  );
+    scene.add(moon);
+    moonObject = moon;
+  }
+);
   const moon = scene.getObjectByName("moon")
 
   // WebGL Renderer
@@ -101,31 +102,27 @@ export async function initialize() {
 
   // World
   const monitor = await createMonitor();
+  const keyboard =await createKeyboard();
+  const mouse = await createMouse();
+  const table_moon = await createTableMoon();
   const screen = monitor.getObjectByName("screen"); //mesh for css3d elemnt
 
 
   scene.add(createRoom());
   scene.add(createDesk());
   scene.add(monitor);
-  scene.add(createKeyboard());
-  scene.add(createMouse());
-  scene.add(createLamp());
+  scene.add(keyboard);
+  scene.add(mouse);
+//   scene.add(table_moon);
   // scene.add(createWindow());
 
 
 monitor.position.set(-1,2.5, -0.5);
 
-  // Lighting
-const ambientLight = new THREE.AmbientLight(
-  0x4b5870,
-  1
-);
-
-scene.add(ambientLight);
 // 2. Main moonlight
 const moonLight = new THREE.DirectionalLight(
-  0xa8c7ff,
-  12
+  0xffffff,
+  0.1
 );
 
 moonLight.position.set(-3, 8, -4);
@@ -145,18 +142,25 @@ scene.add(moonLight);
 scene.add(moonLight.target);
 
 
-  const monitorLight = new THREE.RectAreaLight(
-    0x5fa8d3,
-    100,
-    3.6,
-    1.8
-  );
+const sunLight = new THREE.SpotLight(
+  0xa8c7ff,
+  50,                 // intensity
+  30,                 // max distance
+  Math.PI / 12,       // narrow cone
+  0.3,                // soft edge
+  1.5                 // decay
+);
 
-  monitorLight.position.set(0, 4.1, 0.1);
-  monitorLight.rotation.x = -Math.PI / 2;
-  monitorLight.rotation.y = Math.PI;
+sunLight.position.set(2, 7, -3);
 
-  scene.add(monitorLight);
+sunLight.target.position.set(-4, 5, -7);
+
+sunLight.castShadow = true;
+
+scene.add(sunLight);
+scene.add(sunLight.target);
+
+
 
   // 3. Slight soft blue fill near the open side
 const moonFill = new THREE.HemisphereLight(
@@ -187,7 +191,6 @@ htmlScreen.scale.set(1, 1, 1);
     cssRenderer,
     controls,
     monitor,
-    monitorLight,
     monitorUI,
     htmlScreen,
     moonObject,

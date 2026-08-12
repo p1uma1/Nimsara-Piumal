@@ -13,7 +13,6 @@ const {
   cssRenderer,
   controls,
   monitor,
-  monitorLight,
   monitorUI,
   moonObject,
   monitorCamera
@@ -80,11 +79,8 @@ function handleClick(event) {
 function animate() {
   const elapsedTime = clock.getElapsedTime();
   if(moonObject)
-  moonObject.rotateY(0.5);
+  moonObject.rotateY(10);
   controls.update();
-
-  monitorLight.intensity =
-    5 + Math.sin(elapsedTime * 0.7) * 0.08;
 
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);

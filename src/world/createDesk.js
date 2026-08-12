@@ -6,16 +6,25 @@ export function createDesk() {
 
   const textureLoader = new THREE.TextureLoader();
 
-  const deskTexture = textureLoader.load("/textures/desk.jpeg");
+  
+    // Carpet texture
+    const deskTexture = textureLoader.load(
+    "/textures/wall.png",
+    () => console.log("carpet loaded"),
+    undefined,
+    (err) => console.error("carpet failed", err)
+  );
+  
+    // deskTexture.wrapS = THREE.RepeatWrapping;
+    // deskTexture.wrapT = THREE.RepeatWrapping;
+    // deskTexture.repeat.set(4, 4);
 
-  // Important for normal color textures
-  deskTexture.colorSpace = THREE.SRGBColorSpace;
 
   const desktopMaterial = new THREE.MeshStandardMaterial({
     map: deskTexture,
 
     // Slightly rough wood reflects moonlight softly
-    roughness: 0.75,
+    roughness: 0.9,
     metalness: 0,
   });
 
@@ -26,7 +35,7 @@ export function createDesk() {
   });
 
   const desktop = new THREE.Mesh(
-    new THREE.BoxGeometry(6, 0.22, 2.4),
+    new THREE.BoxGeometry(6, 0.22, 3.4),
     desktopMaterial
   );
 
