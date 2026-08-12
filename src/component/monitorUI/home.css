@@ -38,6 +38,12 @@
 
 }
 
+.monitor-canvas-middle {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .column-4-home {
   height: 413.26px;
   display: flex;

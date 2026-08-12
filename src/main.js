@@ -1,7 +1,7 @@
 import "./style.css";
 import { makeVisible } from "./assets/utils.js";
 import { initialize } from "./init.js";
-import { setupMoon } from "./monitor-screen.js";
+import { setupLeftMoon, setupMiddleMoon } from "./monitor-screen.js";
 import * as THREE from "three";
 
 const {
@@ -21,7 +21,8 @@ const {
 renderer.render(scene, camera);
 cssRenderer.render(scene, camera);
 requestAnimationFrame(() => {
-  setupMoon(monitorUI);
+  setupLeftMoon(monitorUI);
+  setupMiddleMoon(monitorUI);
 }); //rotating moon indside html element
 
 const clock = new THREE.Clock();
