@@ -45,36 +45,36 @@ function handleResize() {
   );
 }
 
-function handleClick(event) {
-  pointer.x =
-    (event.clientX / window.innerWidth) * 2 - 1;
+// function handleClick(event) {
+//   pointer.x =
+//     (event.clientX / window.innerWidth) * 2 - 1;
 
-  pointer.y =
-    -(event.clientY / window.innerHeight) * 2 + 1;
+//   pointer.y =
+//     -(event.clientY / window.innerHeight) * 2 + 1;
 
-  raycaster.setFromCamera(pointer, camera);
+//   raycaster.setFromCamera(pointer, camera);
 
-  const hits = raycaster.intersectObject(
-    monitor,
-    true
-  );
+//   const hits = raycaster.intersectObject(
+//     monitor,
+//     true
+//   );
 
-  if (hits.length === 0) return;
+//   if (hits.length === 0) return;
 
-  camera.position.set(
-    monitorCamera.position.x,
-    monitorCamera.position.y,
-    monitorCamera.position.z
-  );
+//   camera.position.set(
+//     monitorCamera.position.x,
+//     monitorCamera.position.y,
+//     monitorCamera.position.z
+//   );
 
-  controls.target.set(
-    monitorCamera.target.x,
-    monitorCamera.target.y,
-    monitorCamera.target.z
-  );
+//   controls.target.set(
+//     monitorCamera.target.x,
+//     monitorCamera.target.y,
+//     monitorCamera.target.z
+//   );
 
-  makeVisible(monitorUI);
-}
+//   makeVisible(monitorUI);
+// }
 
 function animate() {
   const elapsedTime = clock.getElapsedTime();
@@ -85,13 +85,13 @@ moon.rotateX(-0.005);
 
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
-  console.log("camera position",camera.position)
-  console.log("camera rotation",camera.rotation)
-  console.log("controlls target",controls.target)
+  // console.log("camera position",camera.position)
+  // console.log("camera rotation",camera.rotation)
+  // console.log("controlls target",controls.target)
 }
 
 window.addEventListener("resize", handleResize);
-window.addEventListener("click", handleClick);
+// window.addEventListener("click", handleClick);
 
 renderer.setAnimationLoop(animate);
 

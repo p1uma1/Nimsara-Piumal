@@ -2,6 +2,120 @@
     display: grid;
 
     grid-template-columns:
-        2fr 3fr 2fr;
+        0.25fr 0.25fr 0.25fr 0.25fr;
     overflow: hidden;
+}
+
+.middle-canvas-container {
+
+    border-radius: 40px;
+    z-index: 100;
+    /*
+    415/2 - 40
+    */
+    width: 80px;
+    height: 80px;
+    background: red;
+}
+
+.middle-container{
+        position:absolute;
+    /* left: 770px;
+    top: 167.5px; */
+    height: 413.26px;
+    /*
+    810 * 0.25 * 2 = width
+    */
+    width: 405px; 
+    display: flex;
+      justify-content: center;
+  align-items: center;
+  border-color: white;
+  /*
+    810 - 810 * 0.25  = offset
+    */
+    left: 607.5px;
+    background: rgba(0, 0, 255, 0.429); 
+}
+
+.column-4-home {
+  height: 413.26px;
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  border-color: white;
+
+}
+
+.outer-border-middle {
+  display: flex;
+  align-items: center;
+  height: 260px;
+  width: 260px;
+  border: var(--border-soft) solid 1px;
+  border-right: none;
+  border-top-left-radius: 130px;
+  border-bottom-left-radius: 130px;
+  position: relative;
+  justify-content: center;
+}
+
+.inner-border-middle {
+  height: 160px;
+  width: 160px;
+  border: var(--border-strong) solid 7px;
+
+  border-top-left-radius: 80px;
+  border-bottom-left-radius: 80px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg-main);
+  position: relative;
+    justify-content: center;
+  border-right: none;
+
+  /* outside glow */
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+
+  /* inside glow */
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
+  
+
+}
+
+.inner-border-middle::before {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  top: 50%;
+  transform: translateY(50%);
+
+  width: 20px;
+  height: 40px;
+
+
+
+  pointer-events: none;
+}
+
+.inner-border-middle::after {
+  border-top: none;
+}
+
+.outer-border-middle::after {
+  content: "";
+  position: absolute;
+
+  inset: -2px;
+
+  border: 4px solid white;
+    border-right: none;
+  border-top-left-radius: 130px;
+  border-bottom-left-radius: 130px;
+
+  /* reveal only part of the curved border */
+  clip-path: inset(5% 0 85% 0);
+  pointer-events: none;
 }

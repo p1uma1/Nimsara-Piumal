@@ -35,7 +35,7 @@
 
   grid-template-columns:
     2fr 3fr 4.5fr 0.5fr;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 /*
@@ -81,7 +81,7 @@ Middle
   display: none;
 }
 
-.outer-border {
+.outer-border-left {
   display: flex;
   align-items: center;
   height: 260px;
@@ -93,7 +93,7 @@ Middle
   position: relative;
 }
 
-.inner-border {
+.inner-border-left {
   height: 160px;
   width: 80px;
   border: var(--border-strong) solid 7px;
@@ -113,10 +113,11 @@ Middle
 
   /* inside glow */
   box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
+  
 
 }
 
-.inner-border::before {
+.inner-border-left::before {
   content: "";
   position: absolute;
 
@@ -132,11 +133,11 @@ Middle
   pointer-events: none;
 }
 
-.inner-border::after {
+.inner-border-left::after {
   border-top: none;
 }
 
-.outer-border::after {
+.outer-border-left::after {
   content: "";
   position: absolute;
 
@@ -291,6 +292,7 @@ Canvas inside columnn 1
   /*
   160*60% = 96px
   */
+  position: absolute;
   height: 60%;
   align-items: center;
   border-top-right-radius: 48px;
