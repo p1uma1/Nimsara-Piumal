@@ -1,0 +1,7 @@
+.home-page {
+    display: grid;
+
+    grid-template-columns:
+        2fr 3fr 2fr;
+    overflow: hidden;
+}

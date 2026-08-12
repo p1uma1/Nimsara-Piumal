@@ -85,6 +85,9 @@ moon.rotateX(-0.005);
 
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
+  console.log("camera position",camera.position)
+  console.log("camera rotation",camera.rotation)
+  console.log("controlls target",controls.target)
 }
 
 window.addEventListener("resize", handleResize);

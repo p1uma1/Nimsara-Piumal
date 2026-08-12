@@ -19,6 +19,7 @@ import { createMoon } from "./world/createMoon.js";
 
 
 const monitorCamera = {
+  
   position: { x: -0.1406853496449473, y: 4.331521595330043, z: 3.7953989334813207 },
   target: { x: -0.028534775597033626, y: 4.141035565177295, z: -0.20474601795811392 }
 }
@@ -168,7 +169,19 @@ htmlScreen.scale.set(1, 1, 1);
 
   screen.add(htmlScreen);
 
+camera.position.set(
+  -0.9880206651983393,
+  3.308460545850907,
+  3.820360452896478
+);
 
+controls.target.set(
+  -0.8758700911504307,
+  3.117974515698161,
+  -0.1797844985429566
+);
+
+controls.update();
   return {
     canvas,
     loadingScreen,

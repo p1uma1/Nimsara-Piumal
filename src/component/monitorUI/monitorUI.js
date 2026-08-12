@@ -1,6 +1,8 @@
 // components/MonitorUI.js
 
 import "./monitorUI.css";
+import "./project-page.css";
+import "./home.css";
 import monitorHTML from "./monitorUI.html?raw";
 
 export function createMonitorUI() {
@@ -34,6 +36,19 @@ export function createMonitorUI() {
     );
 
     items.forEach((item) => observer.observe(item));
+
+    const track = monitorUI.querySelector(".monitor-track");
+
+    const homeBtn = monitorUI.querySelector('a[href="#home"]');
+    const projectsBtn = monitorUI.querySelector('a[href="#projects"]');
+
+    homeBtn.addEventListener("click", () => {
+        track.style.transform = "translateX(0)";
+    });
+
+    projectsBtn.addEventListener("click", () => {
+        track.style.transform = "translateX(-50%)";
+    });
 
     return monitorUI;
 }
