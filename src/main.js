@@ -13,7 +13,7 @@ import { makeVisible } from "./assets/utils.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
 import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer.js";
 import { setupMoon } from "./monitor-screen.js";
-
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 
 const monitorCamera = {
@@ -41,6 +41,25 @@ function initialize() {
 
   camera.position.set(7.5, 6.2, 9.5);
   scene.add(camera);
+
+  const loader = new GLTFLoader();
+
+  let moonObject = null; 
+
+  loader.load(
+    "/models/moon_small.glb",
+    (gltf) => {
+      const moon = gltf.scene;
+
+      moon.scale.set(0.5, 0.5, 0.5);
+      moon.position.set(-3, 3, -3);
+      
+
+      scene.add(moon);
+      moonObject = moon;
+    }
+  );
+  const moon = scene.getObjectByName("moon")
 
   // WebGL Renderer
   const renderer = new THREE.WebGLRenderer({
@@ -141,7 +160,7 @@ function initialize() {
   const htmlScreen = new CSS3DObject(monitorUI);
 
   htmlScreen.position.set(0, -0.16, 0.0001);
-htmlScreen.scale.set(3.63 / 800, 1.89 / (800 * 1.87 / 3.62), 1);
+  htmlScreen.scale.set(3.63 / 800, 1.89 / (800 * 1.87 / 3.62), 1);
 
   screen.add(htmlScreen);
 
@@ -157,6 +176,7 @@ htmlScreen.scale.set(3.63 / 800, 1.89 / (800 * 1.87 / 3.62), 1);
     monitorLight,
     monitorUI,
     htmlScreen,
+    moonObject
   };
 }
 
@@ -171,10 +191,11 @@ const {
   monitor,
   monitorLight,
   monitorUI,
+  moonObject
 } = initialize();
 
-  renderer.render(scene, camera);
-  cssRenderer.render(scene, camera);
+renderer.render(scene, camera);
+cssRenderer.render(scene, camera);
 requestAnimationFrame(() => {
   setupMoon(monitorUI);
 }); //rotating moon indside html element
@@ -233,7 +254,8 @@ function handleClick(event) {
 
 function animate() {
   const elapsedTime = clock.getElapsedTime();
-
+  if(moonObject)
+  moonObject.rotateY(0.5);
   controls.update();
 
   monitorLight.intensity =
