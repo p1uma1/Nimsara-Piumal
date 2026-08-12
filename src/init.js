@@ -14,6 +14,8 @@ import { CSS3DObject, CSS3DRenderer } from "three/addons/renderers/CSS3DRenderer
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createTreeMaterial } from "three/examples/jsm/generators/TreeGenerator.js";
 import { createTableMoon } from "./world/createTableMoon.js";
+import { createStars } from "./world/createStars.js";
+import { createMoon } from "./world/createMoon.js";
 
 
 const monitorCamera = {
@@ -40,24 +42,6 @@ export async function initialize() {
 
   camera.position.set(7.5, 6.2, 9.5);
   scene.add(camera);
-
-  const loader = new GLTFLoader();
-
-  let moonObject = null; 
-
-  loader.load(
-  "/models/moon_small.glb",
-  (gltf) => {
-    const moon = gltf.scene;
-
-    moon.scale.set(0.6, 0.6, 0.6);
-    moon.position.set(-4, 5, -7);
-
-    scene.add(moon);
-    moonObject = moon;
-  }
-);
-  const moon = scene.getObjectByName("moon")
 
   // WebGL Renderer
   const renderer = new THREE.WebGLRenderer({
@@ -103,16 +87,19 @@ export async function initialize() {
   // World
   const monitor = await createMonitor();
   const keyboard =await createKeyboard();
+  const stars = await createStars();
   const mouse = await createMouse();
   const table_moon = await createTableMoon();
   const screen = monitor.getObjectByName("screen"); //mesh for css3d elemnt
-
+  const moon = await createMoon();
 
   scene.add(createRoom());
   scene.add(createDesk());
   scene.add(monitor);
   scene.add(keyboard);
   scene.add(mouse);
+  scene.add(stars);
+  scene.add(moon);
 //   scene.add(table_moon);
   // scene.add(createWindow());
 
@@ -193,7 +180,7 @@ htmlScreen.scale.set(1, 1, 1);
     monitor,
     monitorUI,
     htmlScreen,
-    moonObject,
+    moon,
     monitorCamera
   };
 }

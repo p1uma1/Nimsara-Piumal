@@ -14,7 +14,7 @@ const {
   controls,
   monitor,
   monitorUI,
-  moonObject,
+  moon,
   monitorCamera
 } = await initialize();
 
@@ -78,8 +78,9 @@ function handleClick(event) {
 
 function animate() {
   const elapsedTime = clock.getElapsedTime();
-  if(moonObject)
-  moonObject.rotateY(10);
+ 
+  moon.rotateY(0.01);
+moon.rotateX(-0.005);
   controls.update();
 
   renderer.render(scene, camera);

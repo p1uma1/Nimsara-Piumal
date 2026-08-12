@@ -97,7 +97,7 @@ topWall.castShadow = true;
 
   horizon.position.set(0, 7, -10);
 
-  room.add(floor ,rightWall,horizon);
+  room.add(floor ,rightWall);
 
   return room;
 }
