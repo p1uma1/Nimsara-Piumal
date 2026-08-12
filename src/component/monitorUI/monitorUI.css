@@ -2,7 +2,8 @@
 
 :root {
   --bg-main: #0a0a0a;
-  --bg-panel: #030303;
+  /* --bg-panel: #030303; */
+  --bg-panel: #c2bebe;
   --bg-elevated: #151a22;
 
   --border-soft: #3a3a3a;
@@ -31,7 +32,7 @@ span {
   left: 0;
   background: var(--bg-main);
   color: var(--text-main);
-  width: 800px;
+  width: 810px;
   aspect-ratio: 3.62 / 1.87;
   opacity: 1;
   backface-visibility: hidden;

@@ -21,15 +21,14 @@ const monitorCamera = {
   target: { x: -0.028534775597033626, y: 4.141035565177295, z: -0.20474601795811392 }
 }
 
-function initialize() {
+async function initialize() {
   // DOM
   const canvas = document.querySelector(".webgl");
   const loadingScreen = document.querySelector(".loading-screen");
 
   // Scene
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x080808);
-  scene.fog = new THREE.Fog(0x080808, 8, 22);
+ 
 
   // Camera
   const camera = new THREE.PerspectiveCamera(
@@ -51,8 +50,8 @@ function initialize() {
     (gltf) => {
       const moon = gltf.scene;
 
-      moon.scale.set(0.5, 0.5, 0.5);
-      moon.position.set(-3, 3, -3);
+      moon.scale.set(0.6, 0.6, 0.6);
+      moon.position.set(-4, 5, -7);
       
 
       scene.add(moon);
@@ -103,36 +102,54 @@ function initialize() {
   controls.maxDistance = 16;
 
   // World
-  const monitor = createMonitor();
+  const monitor = await createMonitor();
   const screen = monitor.getObjectByName("screen"); //mesh for css3d elemnt
+
 
   scene.add(createRoom());
   scene.add(createDesk());
   scene.add(monitor);
   scene.add(createKeyboard());
   scene.add(createMouse());
-  scene.add(createLamp());
-  scene.add(createWindow());
+  // scene.add(createLamp());
+  // scene.add(createWindow());
+
+
+monitor.position.set(-1,2.5, -0.5);
 
   // Lighting
-  const ambientLight = new THREE.AmbientLight(
-    0x76859c,
-    0.7
-  );
+const ambientLight = new THREE.AmbientLight(
+  0x4b5870,
+  1
+);
 
-  scene.add(ambientLight);
-  // const pointLight = new THREE.PointLight(
-  //   0x76859c,
-  //   0.7,
-  //       3.6,
-  //   1.8
-  // );
-  // scene.add(pointLight)
-  // pointLight.position.set(0,0,-30)
+scene.add(ambientLight);
+// 2. Main moonlight
+const moonLight = new THREE.DirectionalLight(
+  0xa8c7ff,
+  1.2
+);
+
+moonLight.position.set(-3, 8, -4);
+
+moonLight.target.position.set(0, 0, 0);
+
+moonLight.castShadow = true;
+
+moonLight.shadow.mapSize.set(2048, 2048);
+
+moonLight.shadow.camera.left = -8;
+moonLight.shadow.camera.right = 8;
+moonLight.shadow.camera.top = 8;
+moonLight.shadow.camera.bottom = -8;
+
+scene.add(moonLight);
+scene.add(moonLight.target);
+
 
   const monitorLight = new THREE.RectAreaLight(
     0x5fa8d3,
-    5,
+    100,
     3.6,
     1.8
   );
@@ -143,26 +160,25 @@ function initialize() {
 
   scene.add(monitorLight);
 
-  const moonLight = new THREE.DirectionalLight(
-    0x7c9ac8,
-    1.4
-  );
+  // 3. Slight soft blue fill near the open side
+const moonFill = new THREE.HemisphereLight(
+  0x7896c8, // sky/moon
+  0x090909, // floor/bottom
+  0.25
+);
 
-  moonLight.position.set(5, 7, 2);
-  moonLight.target.position.set(0, 2, 0);
-  moonLight.castShadow = true;
-  moonLight.shadow.mapSize.set(1024, 1024);
-
-  scene.add(moonLight, moonLight.target);
+scene.add(moonFill);
 
   // Monitor HTML
   const monitorUI = createMonitorUI();
   const htmlScreen = new CSS3DObject(monitorUI);
+  
+htmlScreen.position.set(0, -40, 0);
 
-  htmlScreen.position.set(0, -0.16, 0.0001);
-  htmlScreen.scale.set(3.63 / 800, 1.89 / (800 * 1.87 / 3.62), 1);
+htmlScreen.scale.set(1, 1, 1);
 
   screen.add(htmlScreen);
+
 
   return {
     canvas,
@@ -192,7 +208,7 @@ const {
   monitorLight,
   monitorUI,
   moonObject
-} = initialize();
+} = await initialize();
 
 renderer.render(scene, camera);
 cssRenderer.render(scene, camera);

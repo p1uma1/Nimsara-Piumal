@@ -43,7 +43,7 @@ export function createKeyboard() {
     }
   }
 
-  keyboard.position.set(-0.3, 2.38, 0.55);
+  keyboard.position.set(-0.7, 2.38, 0.55);
   keyboard.rotation.x = -0.05;
 
   return keyboard;

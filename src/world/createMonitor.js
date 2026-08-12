@@ -1,57 +1,45 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-export function createMonitor() {
-  const monitor = new THREE.Group();
+export async function createMonitor() {
+  const loader = new GLTFLoader();
+
+  const gltf = await loader.loadAsync(
+    "/models/office_monitor__workstation_monitor.glb"
+  );
+
+  const monitor = gltf.scene;
   monitor.name = "Monitor";
 
-  const frameMaterial = new THREE.MeshStandardMaterial({
-    color: 0x000000,
-    roughness: 0.35,
-    metalness: 0.55,
+  monitor.position.set(0, 1.9, -0.48);
+  monitor.scale.setScalar(0.00380);
+  monitor.scale.set(0.00380,0.00380,0.00380)
+  monitor.rotateY(-Math.PI / 2);
+
+  monitor.traverse((child) => {
+    if (child.isMesh) {
+      child.castShadow = true;
+      child.receiveShadow = true;
+    }
   });
-
-  const screenMaterial = new THREE.MeshStandardMaterial({
-    color: 0x07111a,
-    emissive: 0x0b2940,
-    emissiveIntensity: 2,
-    metalness: 0.8,
-    roughness: 0,
-  });
-
-  const frame = new THREE.Mesh(
-    new THREE.BoxGeometry(3.9, 2.15, 0.18),
-    frameMaterial,
-  );
-
-  frame.position.y = 4.15;
-  frame.castShadow = true;
 
   const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(3.62, 1.87),
-    screenMaterial,
-  );
-  screen.name = "screen"
-  screen.position.set(0, 4.15, 0.1);
-
-  const stand = new THREE.Mesh(
-    new THREE.BoxGeometry(0.18, 0.9, 0.18),
-    frameMaterial,
+    new THREE.PlaneGeometry(810, 413.26),
+    new THREE.MeshBasicMaterial({
+      color: 0xff0000,
+      side: THREE.DoubleSide,
+      // wireframe: true,
+    })
   );
 
-  stand.position.y = 2.85;
-  stand.castShadow = true;
+  screen.name = "screen";
 
-  const base = new THREE.Mesh(
-    new THREE.BoxGeometry(1.2, 0.09, 0.6),
-    frameMaterial,
-  );
+  // Start near the center
+  screen.position.set(102, 283, -25);
+ 
+  screen.rotation.y = Math.PI / 2;
 
-  base.position.y = 2.34;
-  base.castShadow = true;
-
-  monitor.add(frame, screen, stand, base);
-
-  monitor.position.z = -0.45;
+  monitor.add(screen);
 
   return monitor;
 }
