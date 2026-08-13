@@ -3,6 +3,7 @@
 import "./monitorUI.css";
 import "./project-page.css";
 import "./home.css";
+import "./footer.css"
 import monitorHTML from "./monitorUI.html?raw";
 
 export function createMonitorUI() {
@@ -41,14 +42,22 @@ export function createMonitorUI() {
 
     const homeBtn = monitorUI.querySelector('a[href="#home"]');
     const projectsBtn = monitorUI.querySelector('a[href="#projects"]');
+    const border = monitorUI.querySelector(".hero-outer");
+    const midBorder =  monitorUI.querySelector(".outer-border-middle");
 
     homeBtn.addEventListener("click", () => {
         track.style.transform = "translateX(0)";
+        border.classList.remove("inactive");
+        midBorder.classList.remove("active");
     });
 
     projectsBtn.addEventListener("click", () => {
         track.style.transform = "translateX(-50%)";
+        border.classList.add("inactive");
+        midBorder.classList.add("active");
     });
+
+    
 
     const tabs = monitorUI.querySelectorAll(".tab");
     tabs[0].classList.add("active"); //tab[0] is HOME

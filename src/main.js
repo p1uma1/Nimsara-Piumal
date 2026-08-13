@@ -18,42 +18,43 @@ const {
   monitorCamera
 } = await initialize();
 
-const dot = document.querySelector(".cursor-dot");
-const ring = document.querySelector(".cursor-ring");
+//mouse pointer logic here
+// const dot = document.querySelector(".cursor-dot");
+// const ring = document.querySelector(".cursor-ring");
 
-window.addEventListener("mousemove", (e) => {
-  dot.style.left = `${e.clientX}px`;
-  dot.style.top = `${e.clientY}px`;
+// window.addEventListener("mousemove", (e) => {
+//   dot.style.left = `${e.clientX}px`;
+//   dot.style.top = `${e.clientY}px`;
 
-  ring.style.left = `${e.clientX}px`;
-  ring.style.top = `${e.clientY}px`;
-});
+//   ring.style.left = `${e.clientX}px`;
+//   ring.style.top = `${e.clientY}px`;
+// });
 
-let mouseX = 0;
-let mouseY = 0;
+// let mouseX = 0;
+// let mouseY = 0;
 
-let ringX = 0;
-let ringY = 0;
+// let ringX = 0;
+// let ringY = 0;
 
-window.addEventListener("mousemove", (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+// window.addEventListener("mousemove", (e) => {
+//   mouseX = e.clientX;
+//   mouseY = e.clientY;
 
-  dot.style.left = `${mouseX}px`;
-  dot.style.top = `${mouseY}px`;
-});
+//   dot.style.left = `${mouseX}px`;
+//   dot.style.top = `${mouseY}px`;
+// });
 
-function animateCursor() {
-  ringX += (mouseX - ringX) * 0.15;
-  ringY += (mouseY - ringY) * 0.15;
+// function animateCursor() {
+//   ringX += (mouseX - ringX) * 0.15;
+//   ringY += (mouseY - ringY) * 0.15;
 
-  ring.style.left = `${ringX}px`;
-  ring.style.top = `${ringY}px`;
+//   ring.style.left = `${ringX}px`;
+//   ring.style.top = `${ringY}px`;
 
-  requestAnimationFrame(animateCursor);
-}
+//   requestAnimationFrame(animateCursor);
+// }
 
-animateCursor();
+// animateCursor();
 
 renderer.render(scene, camera);
 cssRenderer.render(scene, camera);
