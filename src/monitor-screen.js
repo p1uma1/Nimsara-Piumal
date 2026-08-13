@@ -2,7 +2,13 @@
 
 import * as THREE from "three";
 
+let sunGoingToProject = false;
+let sunGoingToHome = false;
 
+let sunStartTime = 0;
+
+const SUN_DURATION = 1500; // milliseconds
+const clock = new THREE.Clock();
 
 function initializeLeftMoon(root) {
     const parent = root.querySelector(".canvas-container");
@@ -21,7 +27,7 @@ function initializeLeftMoon(root) {
         antialias: true
     });
 
-    renderer.setSize(width, height,false);
+    renderer.setSize(width, height, false);
     renderer.setPixelRatio(
         Math.min(window.devicePixelRatio, 2)
     );
@@ -43,7 +49,7 @@ function initializeLeftMoon(root) {
     camera.position.z = 5;
 
     renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const radius = viewHeight / 2;
 
@@ -60,21 +66,21 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         new THREE.MeshStandardMaterial({
             map: myTexture,
             bumpMap: bumpTexture,
-             bumpScale: 0.02,
-                roughness: 1.0,
-    metalness: 0.0
+            bumpScale: 0.02,
+            roughness: 1.0,
+            metalness: 0.0
         })
     );
     sphere.castShadow = true;
-sphere.receiveShadow = true;
+    sphere.receiveShadow = true;
 
     sphere.position.x = -viewWidth / 2;
 
     scene.add(sphere);
 
     const light = new THREE.DirectionalLight(0xffffff, 3);
-light.position.set(4, 0, -2);
-scene.add(light);
+    light.position.set(4, 0, -2);
+    scene.add(light);
 
 
 
@@ -109,7 +115,7 @@ function initializeMiddletMoon(root) {
         canvas
     });
 
-    renderer.setSize(width, height,false);
+    renderer.setSize(width, height, false);
     renderer.setPixelRatio(
         Math.min(window.devicePixelRatio, 2)
     );
@@ -131,7 +137,7 @@ function initializeMiddletMoon(root) {
     camera.position.z = 5;
 
     renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const radius = viewHeight / 2;
 
@@ -148,13 +154,13 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         new THREE.MeshStandardMaterial({
             map: myTexture,
             bumpMap: bumpTexture,
-             bumpScale: 0.02,
-                roughness: 1.0,
-    metalness: 0.0
+            bumpScale: 0.02,
+            roughness: 1.0,
+            metalness: 0.0
         })
     );
     sphere.castShadow = true;
-sphere.receiveShadow = true;
+    sphere.receiveShadow = true;
 
     sphere.position.x = 0;
     sphere.position.y = 0;
@@ -162,8 +168,8 @@ sphere.receiveShadow = true;
     scene.add(sphere);
 
     const light = new THREE.DirectionalLight(0xffffff, 3);
-light.position.set(-4, 0, -2);
-scene.add(light);
+    light.position.set(-4, 0, -2);
+    scene.add(light);
 
 
 
@@ -172,9 +178,24 @@ scene.add(light);
 
     scene.add(ambientLight);
 
+    window.addEventListener("monitor:navigate", (event) => {
+        console.log(event.detail.page);
+
+        if (event.detail.page === "projects") {
+            sunGoingToProject = true;
+            sunStartTime = performance.now();
+        }
+
+        if (event.detail.page === "home") {
+            sunGoingToHome = true;
+            sunStartTime = performance.now();
+        }
+    });
+
     return {
         parent,
         sphere,
+        light,
         canvas,
         scene,
         camera,
@@ -193,6 +214,7 @@ function setupLeftMoon(root) {
         renderer,
     } = initializeLeftMoon(root);
     renderer.setAnimationLoop(() => {
+        
         sphere.rotateY(0.002);
         renderer.render(scene, camera);
     });
@@ -202,15 +224,64 @@ function setupMiddleMoon(root) {
 
     const {
         sphere,
+        light,
         canvas,
         scene,
         camera,
         renderer,
     } = initializeMiddletMoon(root);
     renderer.setAnimationLoop(() => {
+
+        if (sunGoingToProject) {
+            const elapsed = performance.now() - sunStartTime;
+
+            const progress = Math.min(
+                elapsed / SUN_DURATION,
+                1
+            );
+
+            // move sun using progress
+            /*
+                light.position.set(-4, 0, -2); light.position.set(4, 0, -2);
+                radius^2 = 4^2+2^2
+                light.position.x = Math.cos(angle) * radius; 
+                radius = 4.472135955
+            */ 
+            // light.position.x = Math.cos(angle) * 4.472135955; 
+            // light.position.z = Math.sin(angle) * 4.472135955;
+
+            if (progress >= 1) {
+                sunGoingToProject = false;
+                light.position.set(4, 0, -2);
+            }
+        }
+
+        if (sunGoingToHome) {
+            const elapsed = performance.now() - sunStartTime;
+
+            const progress = Math.min(
+                elapsed / SUN_DURATION,
+                1
+            );
+
+            // move sun using progress
+            /*
+                light.position.set(-4, 0, -2); light.position.set(4, 0, -2);
+                radius^2 = 4^2+2^2
+                light.position.x = Math.cos(angle) * radius; 
+                radius = 4.472135955
+            */ 
+            // light.position.x = Math.cos(angle) * 4.472135955; 
+            // light.position.z = Math.sin(angle) * 4.472135955;
+
+            if (progress >= 1) {
+                sunGoingToHome = false;
+                light.position.set(-4, 0, -2);
+            }
+        }
         sphere.rotateY(0.002);
         renderer.render(scene, camera);
     });
 }
 
-export {setupLeftMoon,setupMiddleMoon}
+export { setupLeftMoon, setupMiddleMoon }

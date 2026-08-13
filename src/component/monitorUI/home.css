@@ -97,23 +97,49 @@
 .inner-border-middle {
   height: 160px;
   width: 160px;
-  border: var(--border-strong) solid 7px;
-
   border-radius: 80px;
+
   display: flex;
   align-items: center;
-  overflow: hidden;
-  background: var(--bg-main);
-  position: relative;
-    justify-content: center;
+  justify-content: center;
 
-  /* outside glow */
+  overflow: visible;
+  background: var(--bg-main);
+
+  position: relative;
+  transition: transform 1s ease;
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.inner-border-middle::after {
+  content: "";
+  position: absolute;
+
+  inset: -4px;
+  border-radius: 50%;
+  border: 7px solid var(--border-strong);
+
   filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
 
-  /* inside glow */
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
-  
+  clip-path: inset(-10% 50% -10% -10%);
+  transform: rotate(0);
+  pointer-events: none;
+  transition: transform 1s ease;
+}
 
+.inner-border-middle.active::after {
+  content: "";
+  position: absolute;
+
+  inset: -4px;
+  border-radius: 50%;
+  border: 7px solid var(--border-strong);
+
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+  /* inset(top right bottom left) */
+  /* clip-path: inset(-10% -10% -10% 50%); */
+  transform: rotate(-180deg);
+  pointer-events: none;
 }
 
 .inner-border-middle::before {

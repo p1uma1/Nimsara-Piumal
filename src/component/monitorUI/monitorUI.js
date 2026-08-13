@@ -43,21 +43,38 @@ export function createMonitorUI() {
     const homeBtn = monitorUI.querySelector('a[href="#home"]');
     const projectsBtn = monitorUI.querySelector('a[href="#projects"]');
     const border = monitorUI.querySelector(".hero-outer");
-    const midBorder =  monitorUI.querySelector(".outer-border-middle");
+    const midOuterBorder = monitorUI.querySelector(".outer-border-middle");
+    const midInnerBorder = monitorUI.querySelector(".inner-border-middle");
 
     homeBtn.addEventListener("click", () => {
         track.style.transform = "translateX(0)";
         border.classList.remove("inactive");
-        midBorder.classList.remove("active");
+        midOuterBorder.classList.remove("active");
+        midInnerBorder.classList.remove("active");
+        window.dispatchEvent(
+            new CustomEvent("monitor:navigate", {
+                detail: {
+                    page: "home"
+                }
+            })
+        );
     });
 
     projectsBtn.addEventListener("click", () => {
         track.style.transform = "translateX(-50%)";
         border.classList.add("inactive");
-        midBorder.classList.add("active");
+        midOuterBorder.classList.add("active");
+        midInnerBorder.classList.add("active");
+        window.dispatchEvent(
+            new CustomEvent("monitor:navigate", {
+                detail: {
+                    page: "projects"
+                }
+            })
+        );
     });
 
-    
+
 
     const tabs = monitorUI.querySelectorAll(".tab");
     tabs[0].classList.add("active"); //tab[0] is HOME
