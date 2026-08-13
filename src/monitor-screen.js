@@ -214,7 +214,7 @@ function setupLeftMoon(root) {
         renderer,
     } = initializeLeftMoon(root);
     renderer.setAnimationLoop(() => {
-        
+
         sphere.rotateY(0.002);
         renderer.render(scene, camera);
     });
@@ -246,9 +246,14 @@ function setupMiddleMoon(root) {
                 radius^2 = 4^2+2^2
                 light.position.x = Math.cos(angle) * radius; 
                 radius = 4.472135955
-            */ 
-            // light.position.x = Math.cos(angle) * 4.472135955; 
-            // light.position.z = Math.sin(angle) * 4.472135955;
+                inital_angle = tan-1(0.5) = 0.463647609
+                angle = PI - 2 * initial_angle = 2.2142974356
+                Θ = progress * angle+ inital_angle
+                light.position.z = Math.sin(angle) * radius;
+            */
+
+            light.position.x = Math.cos(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
+            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
 
             if (progress >= 1) {
                 sunGoingToProject = false;
@@ -270,9 +275,9 @@ function setupMiddleMoon(root) {
                 radius^2 = 4^2+2^2
                 light.position.x = Math.cos(angle) * radius; 
                 radius = 4.472135955
-            */ 
-            // light.position.x = Math.cos(angle) * 4.472135955; 
-            // light.position.z = Math.sin(angle) * 4.472135955;
+            */
+            light.position.x = Math.cos(progress * 2.2142974356 + 0.463647609) * (4.472135955);
+            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (4.472135955);
 
             if (progress >= 1) {
                 sunGoingToHome = false;
