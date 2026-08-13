@@ -101,7 +101,7 @@ export async function initialize() {
   scene.add(mouse);
   scene.add(stars);
   scene.add(moon);
-//   scene.add(table_moon);
+  scene.add(table_moon);
   // scene.add(createWindow());
 
 

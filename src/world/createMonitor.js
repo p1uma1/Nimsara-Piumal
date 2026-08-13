@@ -26,7 +26,7 @@ export async function createMonitor() {
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(810, 413.26),
     new THREE.MeshBasicMaterial({
-      color: 0xff0000,
+      color: 0x000000,
       side: THREE.DoubleSide,
       // wireframe: true,
     })

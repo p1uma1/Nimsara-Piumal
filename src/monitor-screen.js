@@ -162,7 +162,7 @@ sphere.receiveShadow = true;
     scene.add(sphere);
 
     const light = new THREE.DirectionalLight(0xffffff, 3);
-light.position.set(4, 0, -2);
+light.position.set(-4, 0, -2);
 scene.add(light);
 
 

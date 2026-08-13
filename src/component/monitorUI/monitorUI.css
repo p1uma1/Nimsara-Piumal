@@ -229,6 +229,11 @@ bottom navbar styles
   text-decoration: none;
 }
 
+.footer a.active {
+  color: white;
+  border-bottom: 2px solid white;
+}
+
 .footer-socials img {
   width: 14px;
   height: 14px;

@@ -50,5 +50,14 @@ export function createMonitorUI() {
         track.style.transform = "translateX(-50%)";
     });
 
+    const tabs = monitorUI.querySelectorAll(".tab");
+    tabs[0].classList.add("active"); //tab[0] is HOME
+
+    tabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            tabs.forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+        });
+    });
     return monitorUI;
 }
