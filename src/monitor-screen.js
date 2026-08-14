@@ -7,7 +7,7 @@ let sunGoingToHome = false;
 
 let sunStartTime = 0;
 
-const SUN_DURATION = 1500; // milliseconds
+const SUN_DURATION = 1000; // milliseconds
 const clock = new THREE.Clock();
 
 function initializeLeftMoon(root) {
@@ -183,11 +183,13 @@ function initializeMiddletMoon(root) {
 
         if (event.detail.page === "projects") {
             sunGoingToProject = true;
+            sunGoingToHome = false;
             sunStartTime = performance.now();
         }
 
         if (event.detail.page === "home") {
             sunGoingToHome = true;
+            sunGoingToProject = false;
             sunStartTime = performance.now();
         }
     });
@@ -277,7 +279,7 @@ function setupMiddleMoon(root) {
                 radius = 4.472135955
             */
             light.position.x = Math.cos(progress * 2.2142974356 + 0.463647609) * (4.472135955);
-            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (4.472135955);
+            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
 
             if (progress >= 1) {
                 sunGoingToHome = false;

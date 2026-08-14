@@ -111,6 +111,14 @@
   box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
 }
 
+.inner-border-middle:hover {
+  transform: scale(1.05);
+
+  box-shadow:
+    inset 0 0 12px rgba(255,255,255,0.45),
+    0 0 12px rgba(255,255,255,0.15);
+}
+
 .inner-border-middle::after {
   content: "";
   position: absolute;
