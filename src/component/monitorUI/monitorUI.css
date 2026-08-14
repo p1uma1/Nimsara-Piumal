@@ -15,6 +15,38 @@
   --accent: #9db7c8;
 }
 
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+
+  background: white;
+  border-radius: 50%;
+}
+
+.cursor-ring {
+  width: 24px;
+  height: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    border-color 0.2s ease;
+}
+
 .monitor-nav {
   display: flex;
   gap: 12px;
@@ -26,6 +58,7 @@ span {
 }
 
 .monitor-ui {
+  cursor: none;
   z-index: -5;
   position: absolute;
   top: 0;
@@ -33,7 +66,7 @@ span {
   background: var(--bg-main);
   color: var(--text-main);
   width: 810px;
-  aspect-ratio: 3.62 / 1.87;
+  height:413.26px;
   opacity: 1;
   backface-visibility: hidden;
   overflow: hidden;

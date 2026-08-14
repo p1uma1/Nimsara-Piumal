@@ -269,6 +269,7 @@ img {
   height: 50%;
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
   width: 100%;
   align-items: center;
 
@@ -277,15 +278,23 @@ img {
 }
 
 .expand-button.hidden {
+  right: 0;
   opacity: 0;
   pointer-events: none;
 }
 
 .close-button{
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  position: absolute;
+  right: 10px;
   height: 5%;
   opacity: 100%;
 }
-
+.close-button:hover{
+  transform: scale(1.2);
+}
 .close-button.hidden{
   width: 0;
   opacity: 0;

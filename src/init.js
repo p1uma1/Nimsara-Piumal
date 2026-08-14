@@ -76,6 +76,15 @@ export async function initialize() {
 
   document.body.appendChild(cssRenderer.domElement);
 
+  console.log(
+  "canvas:",
+  renderer.domElement.getBoundingClientRect()
+);
+
+console.log(
+  "css:",
+  cssRenderer.domElement.getBoundingClientRect()
+);
   // Controls
   const controls = new OrbitControls(camera, canvas);
 
@@ -163,7 +172,7 @@ scene.add(moonFill);
   const monitorUI = createMonitorUI();
   const htmlScreen = new CSS3DObject(monitorUI);
   
-htmlScreen.position.set(0, -40, 0);
+htmlScreen.position.set(0, 0, 0);
 
 htmlScreen.scale.set(1, 1, 1);
 
