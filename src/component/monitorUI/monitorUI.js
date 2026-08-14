@@ -85,5 +85,24 @@ export function createMonitorUI() {
             tab.classList.add("active");
         });
     });
+
+    const cards = monitorUI.querySelectorAll(".card");
+    const column_4 = monitorUI.querySelector(".column-4")
+    const expandButton = column_4.querySelector(".expand-button")
+    const closeButton = column_4.querySelector("button");
+
+    cards.forEach((card,index) => {
+        card.addEventListener("click", () => {
+            column_4.classList.add("expanded");
+            expandButton.classList.add("hidden");
+            closeButton.classList.remove("hidden");
+        });
+    });
+
+    closeButton.addEventListener("click",()=>{
+        closeButton.classList.add("hidden");
+        expandButton.classList.remove("hidden");
+        column_4.classList.remove("expanded");
+    })
     return monitorUI;
 }
