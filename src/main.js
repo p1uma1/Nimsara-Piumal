@@ -118,7 +118,7 @@ function handleResize() {
 function animate() {
   const elapsedTime = clock.getElapsedTime();
  
-  moon.rotateY(0.01);
+  moon.rotateY(0.006);
 moon.rotateX(-0.005);
   controls.update();
 

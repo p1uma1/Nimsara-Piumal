@@ -109,14 +109,6 @@ export function createMonitorUI() {
 const dot = monitorUI.querySelector(".cursor-dot");
 const ring = monitorUI.querySelector(".cursor-ring");
 
-monitorUI.addEventListener("mousemove", (e) => {
-  dot.style.left = `${e.clientX}px`;
-  dot.style.top = `${e.clientY}px`;
-
-  ring.style.left = `${e.clientX}px`;
-  ring.style.top = `${e.clientY}px`;
-});
-
 let mouseX = 0;
 let mouseY = 0;
 
@@ -124,8 +116,15 @@ let ringX = 0;
 let ringY = 0;
 
 monitorUI.addEventListener("mousemove", (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
+  const rect = monitorUI.getBoundingClientRect();
+
+  mouseX =
+    (e.clientX - rect.left) *
+    (monitorUI.offsetWidth / rect.width);
+
+  mouseY =
+    (e.clientY - rect.top) *
+    (monitorUI.offsetHeight / rect.height);
 
   dot.style.left = `${mouseX}px`;
   dot.style.top = `${mouseY}px`;
@@ -141,6 +140,8 @@ function animateCursor() {
   requestAnimationFrame(animateCursor);
 }
 
- animateCursor();
+animateCursor();
+
+
     return monitorUI;
 }

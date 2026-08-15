@@ -17,12 +17,11 @@
 
 .cursor-dot,
 .cursor-ring {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
+  z-index: 9999;
   pointer-events: none;
-  z-index: 99999;
-
   transform: translate(-50%, -50%);
 }
 

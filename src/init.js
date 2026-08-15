@@ -110,7 +110,7 @@ console.log(
   scene.add(mouse);
   scene.add(stars);
   scene.add(moon);
-  scene.add(table_moon);
+  // scene.add(table_moon);
   // scene.add(createWindow());
 
 
@@ -118,7 +118,7 @@ monitor.position.set(-1,2.5, -0.5);
 
 // 2. Main moonlight
 const moonLight = new THREE.DirectionalLight(
-  0xffffff,
+  0xffe4a3,
   0.1
 );
 
