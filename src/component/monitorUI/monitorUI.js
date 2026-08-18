@@ -105,43 +105,6 @@ export function createMonitorUI() {
         column_4.classList.remove("expanded");
     })
 
-    //mouse pointer logic here
-const dot = monitorUI.querySelector(".cursor-dot");
-const ring = monitorUI.querySelector(".cursor-ring");
-
-let mouseX = 0;
-let mouseY = 0;
-
-let ringX = 0;
-let ringY = 0;
-
-monitorUI.addEventListener("mousemove", (e) => {
-  const rect = monitorUI.getBoundingClientRect();
-
-  mouseX =
-    (e.clientX - rect.left) *
-    (monitorUI.offsetWidth / rect.width);
-
-  mouseY =
-    (e.clientY - rect.top) *
-    (monitorUI.offsetHeight / rect.height);
-
-  dot.style.left = `${mouseX}px`;
-  dot.style.top = `${mouseY}px`;
-});
-
-function animateCursor() {
-  ringX += (mouseX - ringX) * 0.15;
-  ringY += (mouseY - ringY) * 0.15;
-
-  ring.style.left = `${ringX}px`;
-  ring.style.top = `${ringY}px`;
-
-  requestAnimationFrame(animateCursor);
-}
-
-animateCursor();
-
 
     return monitorUI;
 }

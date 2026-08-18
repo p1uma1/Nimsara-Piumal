@@ -25,7 +25,64 @@ const keysPressed = {
   s: false,
 };
 
+const cameraStages = [
+  {
+    position: new THREE.Vector3(
+      -3.0182697457291114, 3.927120918258834, 3.047907302086817
+    ),
+    target: new THREE.Vector3(
+      -0.9409937308394688, 3.393610807718614, -0.328524441620668
+    )
+  },
 
+  {
+    position: new THREE.Vector3(
+      1.618984609338197, 4.260773593609064, 2.6217952253794703
+    ),
+    target: new THREE.Vector3(
+      -0.7800542335216267, 3.400817654068596, -0.4612371151091707
+    )
+  },
+
+  {
+    position: new THREE.Vector3(
+      -3.0182697457291114, 3.927120918258834, 3.047907302086817
+    ),
+    target: new THREE.Vector3(
+      -0.9409937308394688, 3.393610807718614, -0.328524441620668
+    )
+  },
+
+  {
+    position: new THREE.Vector3(
+      1.618984609338197, 4.260773593609064, 2.6217952253794703
+    ),
+    target: new THREE.Vector3(
+      -0.7800542335216267, 3.400817654068596, -0.4612371151091707
+    )
+  }
+];
+
+let currentStage = 0;
+
+let targetPosition =
+  cameraStages[currentStage].position.clone();
+
+let targetLookAt =
+  cameraStages[currentStage].target.clone();
+
+
+function setCameraStage(stage) {
+  currentStage = stage;
+
+  targetPosition.copy(
+    cameraStages[currentStage].position
+  );
+
+  targetLookAt.copy(
+    cameraStages[currentStage].target
+  );
+}
 // Listen for key presses
 window.addEventListener('keydown', (event) => {
   const key = event.key.toLowerCase();
@@ -42,42 +99,46 @@ window.addEventListener('keyup', (event) => {
   }
 });
 //mouse pointer logic here
-// const dot = document.querySelector(".cursor-dot");
-// const ring = document.querySelector(".cursor-ring");
+const dot = document.querySelector(".cursor-dot");
+const ring = document.querySelector(".cursor-ring");
 
-// window.addEventListener("mousemove", (e) => {
-//   dot.style.left = `${e.clientX}px`;
-//   dot.style.top = `${e.clientY}px`;
+window.addEventListener("mousemove", (e) => {
+  dot.style.left = `${e.clientX}px`;
+  dot.style.top = `${e.clientY}px`;
 
-//   ring.style.left = `${e.clientX}px`;
-//   ring.style.top = `${e.clientY}px`;
-// });
+  ring.style.left = `${e.clientX}px`;
+  ring.style.top = `${e.clientY}px`;
+});
 
-// let mouseX = 0;
-// let mouseY = 0;
+window.addEventListener("mousehover", (e) => {
+  alert("ehy")
+});
 
-// let ringX = 0;
-// let ringY = 0;
+let mouseX = 0;
+let mouseY = 0;
 
-// window.addEventListener("mousemove", (e) => {
-//   mouseX = e.clientX;
-//   mouseY = e.clientY;
+let ringX = 0;
+let ringY = 0;
 
-//   dot.style.left = `${mouseX}px`;
-//   dot.style.top = `${mouseY}px`;
-// });
+window.addEventListener("mousemove", (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
 
-// function animateCursor() {
-//   ringX += (mouseX - ringX) * 0.15;
-//   ringY += (mouseY - ringY) * 0.15;
+  dot.style.left = `${mouseX}px`;
+  dot.style.top = `${mouseY}px`;
+});
 
-//   ring.style.left = `${ringX}px`;
-//   ring.style.top = `${ringY}px`;
+function animateCursor() {
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
 
-//   requestAnimationFrame(animateCursor);
-// }
+  ring.style.left = `${ringX}px`;
+  ring.style.top = `${ringY}px`;
 
-// animateCursor();
+  requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
 
 renderer.render(scene, camera);
 cssRenderer.render(scene, camera);
@@ -138,37 +199,34 @@ function handleResize() {
 //   makeVisible(monitorUI);
 // }
 const startPosition = camera.position.clone();
-const camTarget1 = new THREE.Vector3(-3.313627069303712, 3.8519002076746824, 2.956704239294178)
-const camTarget2 = new THREE.Vector3(3.313627069303712, 3.8519002076746824, 2.956704239294178)
-const camTarget3 = new THREE.Vector3(-3.313627069303712, 3.8519002076746824, 2.956704239294178)
 
 const startLookAt = controls.target.clone();
 
-const lookTarget1 = new THREE.Vector3(
-  -0.967,
-  3.389,
-  -0.257
-);
-
-let targetPosition = startPosition.clone();
-let targetLookAt = startLookAt.clone();
 
 controls.enabled = false;
 function animate() {
-  if(keysPressed.w){
-    console.log("w is pressed ",keysPressed.w)
-    camera.position.lerp(camTarget1, 0.03);
-    controls.target.lerp(lookTarget1,0.03);
-    controls.update();
-  }
-    
-  if(keysPressed.s){
-    console.log("w is pressed ",keysPressed.w)
-    camera.position.lerp(startPosition, 0.03);
-    controls.target.lerp(startLookAt,0.03);
+  if (keysPressed.w) {
+    if (
+      camera.position.distanceTo(targetPosition) < 0.03 &&
+      currentStage < cameraStages.length - 1
+    ) {
+      setCameraStage(currentStage + 1);
+    }
+    console.log("distance ", camera.position.distanceTo(targetPosition))
+    camera.position.lerp(targetPosition, 0.03);
+    controls.target.lerp(targetLookAt, 0.03);
     controls.update();
   }
 
+  if (keysPressed.s) {
+    if (currentStage > 0 && camera.position.distanceTo(cameraStages[currentStage - 1].position) < 0.03)
+      setCameraStage(currentStage - 1);
+    if (currentStage > 0) {
+      camera.position.lerp(cameraStages[currentStage - 1].position, 0.03);
+      controls.target.lerp(cameraStages[currentStage - 1].target, 0.03);
+      controls.update();
+    }
+  }
   moon.rotateY(0.006);
   moon.rotateX(-0.005);
   renderer.render(scene, camera);
