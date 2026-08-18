@@ -18,6 +18,29 @@ const {
   monitorCamera
 } = await initialize();
 
+
+// Object to track active keys
+const keysPressed = {
+  w: false,
+  s: false,
+};
+
+
+// Listen for key presses
+window.addEventListener('keydown', (event) => {
+  const key = event.key.toLowerCase();
+  if (key in keysPressed) {
+    keysPressed[key] = true;
+  }
+});
+
+// Listen for key releases
+window.addEventListener('keyup', (event) => {
+  const key = event.key.toLowerCase();
+  if (key in keysPressed) {
+    keysPressed[key] = false;
+  }
+});
 //mouse pointer logic here
 // const dot = document.querySelector(".cursor-dot");
 // const ring = document.querySelector(".cursor-ring");
@@ -114,27 +137,55 @@ function handleResize() {
 
 //   makeVisible(monitorUI);
 // }
+const startPosition = camera.position.clone();
+const camTarget1 = new THREE.Vector3(-3.313627069303712, 3.8519002076746824, 2.956704239294178)
+const camTarget2 = new THREE.Vector3(3.313627069303712, 3.8519002076746824, 2.956704239294178)
+const camTarget3 = new THREE.Vector3(-3.313627069303712, 3.8519002076746824, 2.956704239294178)
 
+const startLookAt = controls.target.clone();
+
+const lookTarget1 = new THREE.Vector3(
+  -0.967,
+  3.389,
+  -0.257
+);
+
+let targetPosition = startPosition.clone();
+let targetLookAt = startLookAt.clone();
+
+controls.enabled = false;
 function animate() {
-  const elapsedTime = clock.getElapsedTime();
- 
-  moon.rotateY(0.006);
-moon.rotateX(-0.005);
-  controls.update();
+  if(keysPressed.w){
+    console.log("w is pressed ",keysPressed.w)
+    camera.position.lerp(camTarget1, 0.03);
+    controls.target.lerp(lookTarget1,0.03);
+    controls.update();
+  }
+    
+  if(keysPressed.s){
+    console.log("w is pressed ",keysPressed.w)
+    camera.position.lerp(startPosition, 0.03);
+    controls.target.lerp(startLookAt,0.03);
+    controls.update();
+  }
 
+  moon.rotateY(0.006);
+  moon.rotateX(-0.005);
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
-  // console.log("camera position",camera.position)
-  // console.log("camera rotation",camera.rotation)
-  // console.log("controlls target",controls.target)
 }
+
 
 window.addEventListener("resize", handleResize);
 // window.addEventListener("click", handleClick);
-
 renderer.setAnimationLoop(animate);
-
 // Remove loading screen
 requestAnimationFrame(() => {
   loadingScreen.classList.add("hidden");
 });
+
+
+
+
+
+

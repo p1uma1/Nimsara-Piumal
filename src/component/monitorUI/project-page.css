@@ -152,22 +152,71 @@ Middle
 
 .card {
   position: relative;
-  border: 0.5px solid rgb(57, 57, 57);
-  perspective: 1000px;
   overflow: hidden;
+
+  border: 0.5px solid rgb(57, 57, 57);
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(255, 255, 255, 0.035),
+      transparent 35%
+    ),
+    #090a0c;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
+.project-info {
+  position: absolute;
+  inset: 0;
 
-  transition: transform 0.7s ease;
-  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding: 12px;
 }
 
-.card:hover .card-inner {
-  transform: rotateX(-10deg) rotateY(20deg) scale(1.1);
+.project-info h3 {
+  margin: 3px 0;
+
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  color: var(--text-main);
+}
+
+.project-info p {
+  margin: 0;
+
+  font-size: 7px;
+  color: var(--text-muted);
+}
+
+.project-type {
+  font-size: 6px;
+  letter-spacing: 0.16em;
+
+  color: var(--text-dim);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(255, 255, 255, 0.25);
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(157, 183, 200, 0.10),
+      transparent 40%
+    ),
+    #0d0f12;
 }
 
 .card-front,

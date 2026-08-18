@@ -41,7 +41,7 @@ export async function initialize() {
     100
   );
 
-  camera.position.set(7.5, 6.2, 9.5);
+  camera.position.set(7.5, 12.2, 7.5);
   scene.add(camera);
 
   // WebGL Renderer
@@ -76,15 +76,15 @@ export async function initialize() {
 
   document.body.appendChild(cssRenderer.domElement);
 
-  console.log(
-  "canvas:",
-  renderer.domElement.getBoundingClientRect()
-);
+//   console.log(
+//   "canvas:",
+//   renderer.domElement.getBoundingClientRect()
+// );
 
-console.log(
-  "css:",
-  cssRenderer.domElement.getBoundingClientRect()
-);
+// console.log(
+//   "css:",
+//   cssRenderer.domElement.getBoundingClientRect()
+// );
   // Controls
   const controls = new OrbitControls(camera, canvas);
 
@@ -137,7 +137,7 @@ moonLight.shadow.camera.bottom = -8;
 
 scene.add(moonLight);
 scene.add(moonLight.target);
-
+// controls.disconnect()
 
 const sunLight = new THREE.SpotLight(
   0xa8c7ff,

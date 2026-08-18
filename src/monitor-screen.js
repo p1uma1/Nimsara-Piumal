@@ -14,9 +14,6 @@ function initializeLeftMoon(root) {
     const parent = root.querySelector(".canvas-container");
     const canvas = root.querySelector(".monitor-canvas");
 
-
-    console.log("parent :", parent)
-
     const width = parent.clientWidth;
     const height = parent.clientHeight;
 
@@ -104,7 +101,7 @@ function initializeMiddletMoon(root) {
     const canvas = root.querySelector(".monitor-canvas-middle");
 
 
-    console.log("parent :", parent)
+
 
     const width = parent.clientWidth;
     const height = parent.clientHeight;
@@ -179,7 +176,7 @@ function initializeMiddletMoon(root) {
     scene.add(ambientLight);
 
     window.addEventListener("monitor:navigate", (event) => {
-        console.log(event.detail.page);
+    
 
         if (event.detail.page === "projects") {
             sunGoingToProject = true;
