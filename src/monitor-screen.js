@@ -63,7 +63,7 @@ function initializeLeftMoon(root) {
         new THREE.MeshStandardMaterial({
             map: myTexture,
             bumpMap: bumpTexture,
-            bumpScale: 0.02,
+            bumpScale: 0.1,
             roughness: 1.0,
             metalness: 0.0
         })
@@ -75,7 +75,7 @@ function initializeLeftMoon(root) {
 
     scene.add(sphere);
 
-    const light = new THREE.DirectionalLight(0xffffff, 3);
+    const light = new THREE.DirectionalLight(0xffffff, 6);
     light.position.set(4, 0, -2);
     scene.add(light);
 
@@ -164,7 +164,7 @@ function initializeMiddletMoon(root) {
 
     scene.add(sphere);
 
-    const light = new THREE.DirectionalLight(0xffffff, 3);
+    const light = new THREE.DirectionalLight(0xffffff, 6);
     light.position.set(-4, 0, -2);
     scene.add(light);
 

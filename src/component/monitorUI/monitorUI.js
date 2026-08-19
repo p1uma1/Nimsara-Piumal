@@ -105,6 +105,13 @@ export function createMonitorUI() {
         column_4.classList.remove("expanded");
     })
 
+    monitorUI.addEventListener(
+  "wheel",
+  (event) => {
+    event.preventDefault();
+  },
+  { passive: false }
+);
 
     return monitorUI;
 }

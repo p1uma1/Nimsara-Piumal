@@ -25,43 +25,71 @@ const keysPressed = {
   s: false,
 };
 
-const cameraStages = [
+const cameraStagesDesktop = [
   {
     position: new THREE.Vector3(
-      -3.0182697457291114, 3.927120918258834, 3.047907302086817
+      -3.018,
+      3.927,
+      3.047
     ),
     target: new THREE.Vector3(
-      -0.9409937308394688, 3.393610807718614, -0.328524441620668
+      -0.941,
+      3.394,
+      -0.329
     )
   },
 
   {
     position: new THREE.Vector3(
-      1.618984609338197, 4.260773593609064, 2.6217952253794703
+      1.619,
+      4.261,
+      2.622
     ),
     target: new THREE.Vector3(
-      -0.7800542335216267, 3.400817654068596, -0.4612371151091707
-    )
-  },
-
-  {
-    position: new THREE.Vector3(
-      -3.0182697457291114, 3.927120918258834, 3.047907302086817
-    ),
-    target: new THREE.Vector3(
-      -0.9409937308394688, 3.393610807718614, -0.328524441620668
-    )
-  },
-
-  {
-    position: new THREE.Vector3(
-      1.618984609338197, 4.260773593609064, 2.6217952253794703
-    ),
-    target: new THREE.Vector3(
-      -0.7800542335216267, 3.400817654068596, -0.4612371151091707
+      -0.780,
+      3.401,
+      -0.461
     )
   }
 ];
+
+const cameraStagesMobile = [
+  {
+    position: new THREE.Vector3(
+      -2.2,
+      4.1,
+      4.5
+    ),
+    target: new THREE.Vector3(
+      -0.9,
+      3.4,
+      -0.3
+    )
+  },
+
+  {
+    position: new THREE.Vector3(
+      0.8,
+      4.5,
+      4.2
+    ),
+    target: new THREE.Vector3(
+      -0.7,
+      3.4,
+      -0.4
+    )
+  }
+];
+
+function getCameraStages() {
+  if (window.innerWidth < 768) {
+    return cameraStagesMobile;
+  }
+
+  return cameraStagesDesktop;
+}
+
+let cameraStages = getCameraStages();
 
 let currentStage = 0;
 
@@ -108,10 +136,6 @@ window.addEventListener("mousemove", (e) => {
 
   ring.style.left = `${e.clientX}px`;
   ring.style.top = `${e.clientY}px`;
-});
-
-window.addEventListener("mousehover", (e) => {
-  alert("ehy")
 });
 
 let mouseX = 0;
@@ -166,6 +190,16 @@ function handleResize() {
     window.innerWidth,
     window.innerHeight
   );
+
+  cameraStages = getCameraStages();
+
+  targetPosition.copy(
+    cameraStages[currentStage].position
+  );
+
+  targetLookAt.copy(
+    cameraStages[currentStage].target
+  );
 }
 
 // function handleClick(event) {
@@ -204,6 +238,14 @@ const startLookAt = controls.target.clone();
 
 
 controls.enabled = false;
+controls.enableZoom = false;
+renderer.domElement.addEventListener(
+  "wheel",
+  (event) => {
+    event.preventDefault();
+  },
+  { passive: false }
+);
 function animate() {
   if (keysPressed.w) {
     if (
