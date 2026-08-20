@@ -21,8 +21,8 @@ const {
 
 // Object to track active keys
 const keysPressed = {
-  w: false,
-  s: false,
+  d: false,
+  a: false,
 };
 
 const cameraStagesDesktop = [
@@ -247,7 +247,7 @@ renderer.domElement.addEventListener(
   { passive: false }
 );
 function animate() {
-  if (keysPressed.w) {
+  if (keysPressed.d) {
     if (
       camera.position.distanceTo(targetPosition) < 0.03 &&
       currentStage < cameraStages.length - 1
@@ -260,7 +260,7 @@ function animate() {
     controls.update();
   }
 
-  if (keysPressed.s) {
+  if (keysPressed.a) {
     if (currentStage > 0 && camera.position.distanceTo(cameraStages[currentStage - 1].position) < 0.03)
       setCameraStage(currentStage - 1);
     if (currentStage > 0) {
