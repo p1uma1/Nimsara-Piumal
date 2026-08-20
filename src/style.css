@@ -140,3 +140,19 @@ body {
   grid-column: 3;
   grid-row: 2;
 }
+
+.start-screen div {
+  animation: keyPulse 1s ease-in-out 4;
+}
+
+@keyframes keyPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}

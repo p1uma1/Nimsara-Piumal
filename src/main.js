@@ -21,24 +21,31 @@ const {
 
 // Object to track active keys
 const keysPressed = {
+  w: false,
+  s: false,
   d: false,
   a: false,
 };
 
 const cameraStagesDesktop = [
+
+  //left
   {
     position: new THREE.Vector3(
-      -3.018,
-      3.927,
-      3.047
+      // -3.018,
+      // 3.927,
+      // 3.047
+      -2.990743038626614,  3.9326763930969384,  3.0620807490781004
     ),
     target: new THREE.Vector3(
-      -0.941,
-      3.394,
-      -0.329
+      // -0.941,
+      // 3.394,
+      // -0.329
+
+      -0.9400688694095909,  3.3940404839374687,  -0.3297634114148341
     )
   },
-
+  //right
   {
     position: new THREE.Vector3(
       1.619,
@@ -54,6 +61,7 @@ const cameraStagesDesktop = [
 ];
 
 const cameraStagesMobile = [
+  //left view
   {
     position: new THREE.Vector3(
       -2.2,
@@ -66,7 +74,7 @@ const cameraStagesMobile = [
       -0.3
     )
   },
-
+  //right view
   {
     position: new THREE.Vector3(
       0.8,
@@ -91,25 +99,58 @@ function getCameraStages() {
 
 let cameraStages = getCameraStages();
 
-let currentStage = 0;
+const leftTargetPosition =
+  cameraStages[0].position.clone();
 
-let targetPosition =
-  cameraStages[currentStage].position.clone();
+const leftTargetLookAt =
+  cameraStages[0].target.clone();
 
-let targetLookAt =
-  cameraStages[currentStage].target.clone();
+const rightTargetPosition =
+  cameraStages[1].position.clone();
 
+const rightTargetLookAt =
+  cameraStages[1].target.clone();
 
-function setCameraStage(stage) {
-  currentStage = stage;
+const screen = monitor.getObjectByName("screen");
 
-  targetPosition.copy(
-    cameraStages[currentStage].position
-  );
+const zoomTargetPosition = new THREE.Vector3();
+const zoomTargetLookAt = new THREE.Vector3();
 
-  targetLookAt.copy(
-    cameraStages[currentStage].target
-  );
+function calculateMonitorZoomTarget() {
+  // Make sure all world matrices are updated
+  scene.updateMatrixWorld(true);
+
+  // Center of screen in WORLD coordinates
+  screen.getWorldPosition(zoomTargetLookAt);
+
+  // Get screen's world rotation
+  const screenQuaternion = new THREE.Quaternion();
+  screen.getWorldQuaternion(screenQuaternion);
+
+  // PlaneGeometry faces local +Z
+  const screenNormal = new THREE.Vector3(0, 0, 1)
+    .applyQuaternion(screenQuaternion)
+    .normalize();
+
+  // Make sure we're using the side facing the current camera
+  const screenToCamera = camera.position
+    .clone()
+    .sub(zoomTargetLookAt);
+
+  if (screenNormal.dot(screenToCamera) < 0) {
+    screenNormal.negate();
+  }
+
+  // Position camera in front of screen
+  zoomTargetPosition
+    .copy(zoomTargetLookAt)
+    .add(screenNormal.multiplyScalar(0.0115));
+}
+
+calculateMonitorZoomTarget();
+
+function initializeCamera() {
+
 }
 // Listen for key presses
 window.addEventListener('keydown', (event) => {
@@ -193,45 +234,23 @@ function handleResize() {
 
   cameraStages = getCameraStages();
 
-  targetPosition.copy(
-    cameraStages[currentStage].position
+  leftTargetPosition.copy(
+    cameraStages[0].position
   );
 
-  targetLookAt.copy(
-    cameraStages[currentStage].target
+  leftTargetLookAt.copy(
+    cameraStages[0].target
+  );
+
+  rightTargetPosition.copy(
+    cameraStages[1].position
+  );
+
+  rightTargetLookAt.copy(
+    cameraStages[1].target
   );
 }
 
-// function handleClick(event) {
-//   pointer.x =
-//     (event.clientX / window.innerWidth) * 2 - 1;
-
-//   pointer.y =
-//     -(event.clientY / window.innerHeight) * 2 + 1;
-
-//   raycaster.setFromCamera(pointer, camera);
-
-//   const hits = raycaster.intersectObject(
-//     monitor,
-//     true
-//   );
-
-//   if (hits.length === 0) return;
-
-//   camera.position.set(
-//     monitorCamera.position.x,
-//     monitorCamera.position.y,
-//     monitorCamera.position.z
-//   );
-
-//   controls.target.set(
-//     monitorCamera.target.x,
-//     monitorCamera.target.y,
-//     monitorCamera.target.z
-//   );
-
-//   makeVisible(monitorUI);
-// }
 const startPosition = camera.position.clone();
 
 const startLookAt = controls.target.clone();
@@ -239,38 +258,82 @@ const startLookAt = controls.target.clone();
 
 controls.enabled = false;
 controls.enableZoom = false;
-renderer.domElement.addEventListener(
-  "wheel",
-  (event) => {
-    event.preventDefault();
-  },
-  { passive: false }
-);
-function animate() {
-  if (keysPressed.d) {
-    if (
-      camera.position.distanceTo(targetPosition) < 0.03 &&
-      currentStage < cameraStages.length - 1
-    ) {
-      setCameraStage(currentStage + 1);
-    }
-    console.log("distance ", camera.position.distanceTo(targetPosition))
-    camera.position.lerp(targetPosition, 0.03);
-    controls.target.lerp(targetLookAt, 0.03);
-    controls.update();
-  }
+// renderer.domElement.addEventListener(
+//   "wheel",
+//   (event) => {
+//     event.preventDefault();
+//   },
+//   { passive: false }
+// );
 
-  if (keysPressed.a) {
-    if (currentStage > 0 && camera.position.distanceTo(cameraStages[currentStage - 1].position) < 0.03)
-      setCameraStage(currentStage - 1);
-    if (currentStage > 0) {
-      camera.position.lerp(cameraStages[currentStage - 1].position, 0.03);
-      controls.target.lerp(cameraStages[currentStage - 1].target, 0.03);
-      controls.update();
-    }
-  }
+function firstAnimationLoop() {
+
+  camera.position.lerp(leftTargetPosition, 0.03);
+  controls.target.lerp(leftTargetLookAt, 0.03);
+  controls.update();
+
   moon.rotateY(0.006);
   moon.rotateX(-0.005);
+  renderer.render(scene, camera);
+  cssRenderer.render(scene, camera);
+}
+
+const zoomDirection = new THREE.Vector3();
+
+function secondAnimationLoop() {
+
+  // W = move forward
+  if (keysPressed.w) {
+  camera.position.lerp(
+    zoomTargetPosition,
+    0.05
+  );
+
+  controls.target.lerp(
+    zoomTargetLookAt,
+    0.05
+  );
+}
+
+  // A = left camera
+  if (keysPressed.a) {
+
+    camera.position.lerp(
+      leftTargetPosition,
+      0.03
+    );
+
+    controls.target.lerp(
+      leftTargetLookAt,
+      0.03
+    );
+
+  }
+
+  // D = right camera
+  else if (keysPressed.d) {
+
+    camera.position.lerp(
+      rightTargetPosition,
+      0.03
+    );
+
+    controls.target.lerp(
+      rightTargetLookAt,
+      0.03
+    );
+  }
+
+   else if (keysPressed.s) {
+
+    console.log("position : ",camera.position,"\ntarget: ",controls.target)
+  }
+
+  controls.update();
+
+  moon.rotateY(0.006);
+  moon.rotateX(-0.005);
+
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
 }
@@ -278,7 +341,18 @@ function animate() {
 
 window.addEventListener("resize", handleResize);
 // window.addEventListener("click", handleClick);
-renderer.setAnimationLoop(animate);
+
+// 1. Start the first loop
+renderer.setAnimationLoop(firstAnimationLoop);
+
+// 2. Schedule the destruction and switch after 5 seconds (5000ms)
+setTimeout(() => {
+  // Stop the current loop completely
+  renderer.setAnimationLoop(null);
+
+  // 3. Start your second callback loop
+  renderer.setAnimationLoop(secondAnimationLoop);
+}, 5000);
 // Remove loading screen
 requestAnimationFrame(() => {
   loadingScreen.classList.add("hidden");

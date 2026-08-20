@@ -214,7 +214,7 @@ function setupLeftMoon(root) {
     } = initializeLeftMoon(root);
     renderer.setAnimationLoop(() => {
 
-        sphere.rotateY(0.002);
+        sphere.rotateY(0.004);
         renderer.render(scene, camera);
     });
 }
@@ -283,7 +283,7 @@ function setupMiddleMoon(root) {
                 light.position.set(-4, 0, -2);
             }
         }
-        sphere.rotateY(0.002);
+        sphere.rotateY(0.004);
         renderer.render(scene, camera);
     });
 }
