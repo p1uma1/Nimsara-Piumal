@@ -30,9 +30,12 @@ body {
 .cursor-dot {
   width: 4px;
   height: 4px;
-
   background: white;
   border-radius: 50%;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .cursor-ring {
@@ -43,11 +46,22 @@ body {
   border-radius: 50%;
 
   transition:
-    width 0.2s ease,
-    height 0.2s ease,
-    border-color 0.2s ease;
+    width 0.25s ease,
+    height 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
 
+.cursor-ring.hover {
+
+
+  background-color: rgba(90, 92, 113, 0.08);
+  border-color: #5893dc;
+}
+
+.cursor-dot.hover {
+  background-color: #5893dc;
+}
 #app {
   width: 100%;
   height: 100%;
@@ -84,75 +98,33 @@ body {
 }
 
 
+
 .start-screen {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
 
-  display: grid;
-
-  grid-template-columns: repeat(3, 50px);
-  grid-template-rows: repeat(2, 50px);
-
-  gap: 8px;
-
-  z-index: 9999;
-}
-
-.start-screen div {
-  width: 50px;
-  height: 50px;
-
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 8px;
+  width: 100vw;
+  height: 100vh;
 
-  background: rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(6px);
-
+  background: #080808;
   color: white;
 
-  font-family: monospace;
-  font-size: 18px;
-  font-weight: 600;
+  z-index: 999999;
 }
 
-.w_key {
-  grid-column: 2;
-  grid-row: 1;
+.orientation-message {
+  text-align: center;
+  font-size: 1rem;
+  padding: 20px;
 }
 
-.a_key {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.s_key {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.d_key {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-.start-screen div {
-  animation: keyPulse 1s ease-in-out 4;
-}
-
-@keyframes keyPulse {
-  0%, 100% {
-    transform: translateY(0);
-    opacity: 0.6;
-  }
-
-  50% {
-    transform: translateY(-3px);
-    opacity: 1;
+/* Width is smaller than height */
+@media (orientation: portrait) {
+  .start-screen {
+    display: flex;
   }
 }

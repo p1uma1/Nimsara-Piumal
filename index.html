@@ -3,29 +3,42 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>threejs-portfolio</title>
+    <style>
+    html,
+    body {
+      background: #080808;
+    }
+
+    body {
+      visibility: hidden;
+    }
+
+    body.ready {
+      visibility: visible;
+    }
+  </style>
+  <title>Nimsara Piumal</title>
+
 </head>
 
 <body>
-    <div class="start-screen">
-    <div class="w_key">W</div>
-    <div class="a_key">A</div>
-    <div class="d_key">D</div>
-    <div class="s_key">S</div>
+  <div class="start-screen">
+
   </div>
   <div class="cursor-ring"></div>
   <div class="cursor-dot"></div>
 
   <div id="app">
-    <nav>
-      <h1>Hello</h1>
-    </nav>
+
     <canvas class="webgl"></canvas>
 
     <div class="loading-screen">
       <p>Initializing workspace...</p>
+    </div>
+        <div class="orientation-message">
+      <p>Please rotate your device to landscape mode.</p>
     </div>
   </div>
 

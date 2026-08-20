@@ -1,5 +1,5 @@
 import "./style.css";
-import { makeVisible } from "./assets/utils.js";
+import { makeVisible,animateCursor } from "./assets/utils.js";
 import { initialize } from "./init.js";
 import { setupLeftMoon, setupMiddleMoon } from "./monitor-screen.js";
 import * as THREE from "three";
@@ -18,14 +18,7 @@ const {
   monitorCamera
 } = await initialize();
 
-
-// Object to track active keys
-const keysPressed = {
-  w: false,
-  s: false,
-  d: false,
-  a: false,
-};
+document.body.classList.add("ready");
 
 const cameraStagesDesktop = [
 
@@ -65,7 +58,7 @@ const cameraStagesMobile = [
   {
     position: new THREE.Vector3(
       -2.2,
-      4.1,
+      3.9,
       4.5
     ),
     target: new THREE.Vector3(
@@ -78,7 +71,7 @@ const cameraStagesMobile = [
   {
     position: new THREE.Vector3(
       0.8,
-      4.5,
+      3.9,
       4.2
     ),
     target: new THREE.Vector3(
@@ -110,6 +103,86 @@ const rightTargetPosition =
 
 const rightTargetLookAt =
   cameraStages[1].target.clone();
+
+const orbitTarget = new THREE.Vector3()
+  .copy(leftTargetLookAt)
+  .lerp(rightTargetLookAt, 0.5);
+
+function enableControlledCamera() {
+
+  controls.target.copy(orbitTarget);
+
+  controls.enabled = true;
+
+  // smooth movement
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+
+  // allow zoom
+  controls.enableZoom = true;
+
+  // don't allow panning
+  controls.enablePan = false;
+
+  // allow rotation
+  controls.enableRotate = true;
+
+
+  // -------------------------
+  // ZOOM LIMITS
+  // -------------------------
+
+  // Closest user can get to monitor
+  controls.minDistance = 1.2;
+
+  // Furthest user can move away
+  controls.maxDistance = 4.5;
+
+
+  // -------------------------
+  // LEFT / RIGHT LIMITS
+  // -------------------------
+
+  const leftOffset = leftTargetPosition
+    .clone()
+    .sub(orbitTarget);
+
+  const rightOffset = rightTargetPosition
+    .clone()
+    .sub(orbitTarget);
+
+  const leftAngle = Math.atan2(
+    leftOffset.x,
+    leftOffset.z
+  );
+
+  const rightAngle = Math.atan2(
+    rightOffset.x,
+    rightOffset.z
+  );
+
+  controls.minAzimuthAngle = Math.min(
+    leftAngle,
+    rightAngle
+  );
+
+  controls.maxAzimuthAngle = Math.max(
+    leftAngle,
+    rightAngle
+  );
+
+
+  // -------------------------
+  // UP / DOWN LIMITS
+  // -------------------------
+
+  controls.minPolarAngle = Math.PI / 2.6;
+  controls.maxPolarAngle = Math.PI / 2.15;
+
+  controls.update();
+}
+
+enableControlledCamera();
 
 const screen = monitor.getObjectByName("screen");
 
@@ -152,56 +225,8 @@ calculateMonitorZoomTarget();
 function initializeCamera() {
 
 }
-// Listen for key presses
-window.addEventListener('keydown', (event) => {
-  const key = event.key.toLowerCase();
-  if (key in keysPressed) {
-    keysPressed[key] = true;
-  }
-});
 
-// Listen for key releases
-window.addEventListener('keyup', (event) => {
-  const key = event.key.toLowerCase();
-  if (key in keysPressed) {
-    keysPressed[key] = false;
-  }
-});
-//mouse pointer logic here
-const dot = document.querySelector(".cursor-dot");
-const ring = document.querySelector(".cursor-ring");
 
-window.addEventListener("mousemove", (e) => {
-  dot.style.left = `${e.clientX}px`;
-  dot.style.top = `${e.clientY}px`;
-
-  ring.style.left = `${e.clientX}px`;
-  ring.style.top = `${e.clientY}px`;
-});
-
-let mouseX = 0;
-let mouseY = 0;
-
-let ringX = 0;
-let ringY = 0;
-
-window.addEventListener("mousemove", (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-
-  dot.style.left = `${mouseX}px`;
-  dot.style.top = `${mouseY}px`;
-});
-
-function animateCursor() {
-  ringX += (mouseX - ringX) * 0.15;
-  ringY += (mouseY - ringY) * 0.15;
-
-  ring.style.left = `${ringX}px`;
-  ring.style.top = `${ringY}px`;
-
-  requestAnimationFrame(animateCursor);
-}
 
 animateCursor();
 
@@ -256,15 +281,6 @@ const startPosition = camera.position.clone();
 const startLookAt = controls.target.clone();
 
 
-controls.enabled = false;
-controls.enableZoom = false;
-// renderer.domElement.addEventListener(
-//   "wheel",
-//   (event) => {
-//     event.preventDefault();
-//   },
-//   { passive: false }
-// );
 
 function firstAnimationLoop() {
 
@@ -281,53 +297,6 @@ function firstAnimationLoop() {
 const zoomDirection = new THREE.Vector3();
 
 function secondAnimationLoop() {
-
-  // W = move forward
-  if (keysPressed.w) {
-  camera.position.lerp(
-    zoomTargetPosition,
-    0.05
-  );
-
-  controls.target.lerp(
-    zoomTargetLookAt,
-    0.05
-  );
-}
-
-  // A = left camera
-  if (keysPressed.a) {
-
-    camera.position.lerp(
-      leftTargetPosition,
-      0.03
-    );
-
-    controls.target.lerp(
-      leftTargetLookAt,
-      0.03
-    );
-
-  }
-
-  // D = right camera
-  else if (keysPressed.d) {
-
-    camera.position.lerp(
-      rightTargetPosition,
-      0.03
-    );
-
-    controls.target.lerp(
-      rightTargetLookAt,
-      0.03
-    );
-  }
-
-   else if (keysPressed.s) {
-
-    console.log("position : ",camera.position,"\ntarget: ",controls.target)
-  }
 
   controls.update();
 

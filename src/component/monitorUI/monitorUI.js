@@ -91,27 +91,35 @@ export function createMonitorUI() {
     const expandButton = column_4.querySelector(".expand-button")
     const closeButton = column_4.querySelector("button");
 
-    cards.forEach((card,index) => {
-        card.addEventListener("click", () => {
-            column_4.classList.add("expanded");
-            expandButton.classList.add("hidden");
-            closeButton.classList.remove("hidden");
-        });
-    });
+    // cards.forEach((card,index) => {
+    //     card.addEventListener("click", () => {
+    //         column_4.classList.add("expanded");
+    //         expandButton.classList.add("hidden");
+    //         closeButton.classList.remove("hidden");
+    //     });
+    // });
 
-    closeButton.addEventListener("click",()=>{
-        closeButton.classList.add("hidden");
-        expandButton.classList.remove("hidden");
-        column_4.classList.remove("expanded");
-    })
+    // closeButton.addEventListener("click",()=>{
+    //     closeButton.classList.add("hidden");
+    //     expandButton.classList.remove("hidden");
+    //     column_4.classList.remove("expanded");
+    // })
 
-    monitorUI.addEventListener(
-  "wheel",
-  (event) => {
-    event.preventDefault();
-  },
-  { passive: false }
-);
+    document.addEventListener("click", (e) => {
+
+  const card = e.target.closest(".card");
+
+  if (!card) return;
+
+  const link = card.dataset.link;
+
+  if (link) {
+    window.open(link, "_blank");
+  }
+
+});
+
+
 
     return monitorUI;
 }
