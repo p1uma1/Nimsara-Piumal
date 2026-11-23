@@ -6,9 +6,13 @@ const finePointer = window.matchMedia("(pointer: fine)");
 let dot = null;
 let ring = null;
 
-export function setCursorHover(value) {
+export function setCursorHover(value, label = "") {
   ring?.classList.toggle("hover", value);
   dot?.classList.toggle("hover", value);
+  if (ring) {
+    ring.classList.toggle("with-label", Boolean(value && label));
+    ring.dataset.label = value && label ? label : "";
+  }
 }
 
 export function initCursor() {

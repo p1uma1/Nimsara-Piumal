@@ -101,21 +101,23 @@ export async function startExperience() {
   let pointerDown = null;
   let letterHovered = false;
 
-  function hitsLetter(event) {
+  function hitTestLetter(event) {
     const rect = canvas.getBoundingClientRect();
     pointer.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       -((event.clientY - rect.top) / rect.height) * 2 + 1
     );
     raycaster.setFromCamera(pointer, camera);
-    return raycaster.intersectObject(cvLetter.hitArea, false).length > 0;
+    return raycaster.intersectObject(cvLetter.hitArea, false)[0] ?? null;
   }
 
-  function setLetterHovered(value) {
-    if (value === letterHovered) return;
-    letterHovered = value;
-    cvLetter.setHovered(value);
-    setCursorHover(value);
+  function updateLetterHover(hit) {
+    const isHovered = Boolean(hit);
+    cvLetter.setHovered(isHovered, hit?.point);
+    if (isHovered !== letterHovered) {
+      letterHovered = isHovered;
+      setCursorHover(isHovered, isHovered ? "OPEN CV" : "");
+    }
   }
 
   canvas.addEventListener("pointerdown", (event) => {
@@ -125,17 +127,17 @@ export async function startExperience() {
 
   canvas.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse") return;
-    setLetterHovered(hitsLetter(event));
+    updateLetterHover(hitTestLetter(event));
   });
 
-  canvas.addEventListener("pointerleave", () => setLetterHovered(false));
+  canvas.addEventListener("pointerleave", () => updateLetterHover(null));
 
   canvas.addEventListener("click", (event) => {
     // Ignore the click that ends an orbit drag
     if (pointerDown && Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 6) {
       return;
     }
-    if (!hitsLetter(event)) return;
+    if (!hitTestLetter(event)) return;
 
     cvLetter.open();
     // Open synchronously inside the user gesture so popup blockers allow it
