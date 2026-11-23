@@ -20,8 +20,8 @@ export function renderFallback(container) {
         <span class="fb-letter-sparkles" aria-hidden="true"></span>
         <span class="fb-envelope" aria-hidden="true">
           <span class="fb-envelope-address">
-            <em>To the Curious Visitor,</em>
-            <em>The Desk Beneath the Moon,</em>
+            <em>To the Visitor,</em>
+            
             <em>Somewhere on the Internet</em>
           </span>
           <span class="fb-envelope-flap"></span>
