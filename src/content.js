@@ -19,11 +19,11 @@ export const socials = [
 
 export const projects = [
   {
-    title: "Delivo",
+    title: "The Insight",
     type: "FULL STACK",
-    description: "Delivery platform",
+    description: "E Learning Platform",
     image: "/projects/delivo.png",
-    href: "https://github.com/p1uma1/delivo",
+    href: "https://nerdlk.netlify.app/",
   },
   {
     title: "AI Landscape Designer",

@@ -47,7 +47,120 @@
     <a class="skip-link" href="/cv.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
 
     <div class="cursor-ring" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true">
+      <svg
+        class="cursor-wand"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 36 36"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="wand-tip-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffdf4" stop-opacity="1" />
+            <stop offset="45%" stop-color="#ffe08a" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#d49b27" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="wand-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d8ad64" />
+            <stop offset="32%" stop-color="#7c471e" />
+            <stop offset="72%" stop-color="#43220c" />
+            <stop offset="100%" stop-color="#221004" />
+          </linearGradient>
+          <linearGradient id="wand-gold" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#8c6222" />
+            <stop offset="50%" stop-color="#ffe39e" />
+            <stop offset="100%" stop-color="#b8862d" />
+          </linearGradient>
+        </defs>
+
+        <!-- Tapered wooden wand shaft from tip (4,4) to handle (32,32) -->
+        <path
+          class="wand-shaft"
+          d="M 3.6 4.5 L 4.5 3.6 L 23.4 20.6 L 20.6 23.4 Z"
+          fill="url(#wand-wood)"
+          stroke="#1c0d04"
+          stroke-width="0.6"
+          stroke-linejoin="round"
+        />
+
+        <!-- Subtle wood highlight along shaft -->
+        <line
+          x1="4.7"
+          y1="4.3"
+          x2="21.8"
+          y2="20.6"
+          stroke="#f3d292"
+          stroke-width="0.55"
+          stroke-linecap="round"
+          opacity="0.65"
+        />
+
+        <!-- Brass collar ring between shaft and grip -->
+        <path
+          d="M 19.8 22.8 L 22.8 19.8 L 24.4 21.4 L 21.4 24.4 Z"
+          fill="url(#wand-gold)"
+          stroke="#2a1406"
+          stroke-width="0.5"
+        />
+
+        <!-- Ornate carved dark-wood handle -->
+        <path
+          d="M 21.2 24.2 L 24.2 21.2 L 32.2 28.8 C 33.2 29.8 33.2 31.4 32.3 32.3 C 31.4 33.2 29.8 33.2 28.8 32.2 Z"
+          fill="#2d1507"
+          stroke="#160a03"
+          stroke-width="0.65"
+          stroke-linejoin="round"
+        />
+
+        <!-- Carved spiral ridges on the handle -->
+        <line
+          x1="23.4"
+          y1="25.8"
+          x2="25.8"
+          y2="23.4"
+          stroke="url(#wand-gold)"
+          stroke-width="0.75"
+          stroke-linecap="round"
+        />
+        <line
+          x1="25.8"
+          y1="28.2"
+          x2="28.2"
+          y2="25.8"
+          stroke="url(#wand-gold)"
+          stroke-width="0.75"
+          stroke-linecap="round"
+        />
+        <line
+          x1="28.2"
+          y1="30.6"
+          x2="30.6"
+          y2="28.2"
+          stroke="url(#wand-gold)"
+          stroke-width="0.75"
+          stroke-linecap="round"
+        />
+
+        <!-- Brass pommel cap -->
+        <circle
+          cx="31.2"
+          cy="31.2"
+          r="1.9"
+          fill="url(#wand-gold)"
+          stroke="#2a1406"
+          stroke-width="0.5"
+        />
+
+        <!-- Lumos spell glow & 4-point star at the tip (4, 4) -->
+        <circle class="wand-lumos-halo" cx="4" cy="4" r="4.2" fill="url(#wand-tip-glow)" />
+        <path
+          class="wand-lumos-star"
+          d="M 4 0.3 L 4.85 3.15 L 7.7 4 L 4.85 4.85 L 4 7.7 L 3.15 4.85 L 0.3 4 L 3.15 3.15 Z"
+          fill="#fff8dc"
+        />
+        <circle cx="4" cy="4" r="1.2" fill="#ffffff" />
+      </svg>
+    </div>
 
     <button
       type="button"

@@ -69,7 +69,7 @@ function createMoonView(container, canvas, { antialias, bumpScale, alignLeft = f
 
   const scene = new THREE.Scene();
   
-  scene.add(sphere, light, new THREE.AmbientLight(0xd49b55, 0.6));
+  scene.add(sphere, light, new THREE.AmbientLight(0xd49b55, 1.5));
 
   return { renderer, scene, camera, sphere, light };
 }

@@ -1,4 +1,4 @@
-// Custom cursor (dot + trailing ring). Disabled on touch / coarse pointers.
+// Custom wand cursor + trailing magical aura ring. Disabled on touch / coarse pointers.
 
 const HOVER_SELECTOR = "a, button, .card, .clickable, .tab, .prophet-focus-btn, .screen-focus-btn";
 const finePointer = window.matchMedia("(pointer: fine)");
@@ -33,7 +33,18 @@ export function initCursor() {
   window.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    // Align the wand tip (4, 4 in a 36x36 viewBox) with the pointer coordinates
+    dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
+  });
+
+  window.addEventListener("mousedown", () => {
+    dot.classList.add("casting");
+    ring.classList.add("casting");
+  });
+
+  window.addEventListener("mouseup", () => {
+    dot.classList.remove("casting");
+    ring.classList.remove("casting");
   });
 
   document.addEventListener("mouseover", (e) => {
@@ -51,7 +62,7 @@ export function initCursor() {
 
     ringX += (mouseX - ringX) * k;
     ringY += (mouseY - ringY) * k;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
 
     requestAnimationFrame(animate);
   };

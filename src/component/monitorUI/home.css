@@ -218,8 +218,9 @@
 }
 
 .career span {
-  font-weight: 600;
+  /* font-weight: 600; */
   color: #3a210e;
+  font-size: small;
   font-style: italic;
   transition:
     transform 0.25s ease,
