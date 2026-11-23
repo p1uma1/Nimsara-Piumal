@@ -1,18 +1,10 @@
-import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/Addons.js";
+import { loadModel } from "./loaders.js";
 
 export async function createMouse() {
-  const loader = new GLTFLoader();
-
-  const gltf = await loader.loadAsync(
-    "/models/mouse.glb"
-  );
-  const mouse = gltf.scene;
-
+  const mouse = await loadModel("/models/mouse.glb");
+  mouse.name = "Mouse";
   mouse.position.set(1.2, 2.3, 0.2);
   mouse.scale.setScalar(5);
-  mouse.rotateY(-5.8)
-  mouse.name = "Mouse";
-
+  mouse.rotateY(-5.8);
   return mouse;
 }

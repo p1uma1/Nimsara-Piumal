@@ -1,34 +1,20 @@
 import * as THREE from "three";
 
-export async function createStars()
+export function createStars(count = 800, spread = 100) {
+  const positions = new Float32Array(count * 3);
 
-{const starGeometry = new THREE.BufferGeometry();
+  for (let i = 0; i < positions.length; i++) {
+    positions[i] = (Math.random() - 0.5) * spread;
+  }
 
-const starCount = 800;
-const positions = [];
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
-for (let i = 0; i < starCount; i++) {
-  const x = (Math.random() - 0.5) * 100;
-  const y = (Math.random() - 0.5) * 100;
-  const z = (Math.random() - 0.5) * 100;
+  const stars = new THREE.Points(
+    geometry,
+    new THREE.PointsMaterial({ color: 0xffffff, size: 0.05, sizeAttenuation: true })
+  );
+  stars.name = "Stars";
 
-  positions.push(x, y, z);
-}
-
-starGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(positions, 3)
-);
-
-const starMaterial = new THREE.PointsMaterial({
-  color: 0xffffff,
-  size: 0.05,
-  sizeAttenuation: true,
-});
-
-const stars = new THREE.Points(
-  starGeometry,
-  starMaterial
-);
-return stars;
+  return stars;
 }

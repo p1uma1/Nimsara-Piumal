@@ -1,103 +1,43 @@
 import * as THREE from "three";
+import { textureLoader } from "./loaders.js";
 
 export function createRoom() {
   const room = new THREE.Group();
   room.name = "Room";
 
-  const textureLoader = new THREE.TextureLoader();
+  const floorTexture = textureLoader.load("/textures/black-tile.jpg");
+  floorTexture.wrapS = THREE.RepeatWrapping;
+  floorTexture.wrapT = THREE.RepeatWrapping;
+  floorTexture.repeat.set(4, 4);
 
-  // Carpet texture
-  const carpetTexture = textureLoader.load(
-  "/textures/black-tile.jpg",
-  () => console.log("carpet loaded"),
-  undefined,
-  (err) => console.error("carpet failed", err)
-);
+  const wallTexture = textureLoader.load("/textures/wall.png");
 
-  carpetTexture.wrapS = THREE.RepeatWrapping;
-  carpetTexture.wrapT = THREE.RepeatWrapping;
-  carpetTexture.repeat.set(4, 4);
-
-    const wallTexture = textureLoader.load(
-  "/textures/wall.png",
-  () => console.log("carpet loaded"),
-  undefined,
-  (err) => console.error("carpet failed", err)
-);
-
-  const wallMaterial = new THREE.MeshStandardMaterial({
-    map:wallTexture,
-    roughness: 0.95,
-  metalness: 0.05,
-  side: THREE.DoubleSide,
-  });
-
-  const floorMaterial = new THREE.MeshStandardMaterial({
-    color: 0x777777,
-    map: carpetTexture,
-    roughness: 1,
-    metalness: 0,
-  });
-
-  // Carpet floor
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 12),
-    floorMaterial
+    new THREE.MeshStandardMaterial({
+      color: 0x777777,
+      map: floorTexture,
+      roughness: 1,
+      metalness: 0,
+    })
   );
-
   floor.rotation.x = -Math.PI / 2;
-  floor.position.y = 0;
   floor.receiveShadow = true;
-  floor.castShadow = true;
 
-  // Left wall
-  const leftWall = new THREE.Mesh(
-    new THREE.PlaneGeometry(8, 7),
-    wallMaterial
-  );
-
-  leftWall.rotation.y = Math.PI / 2;
-  leftWall.position.set(-7, 0, 0);
-  leftWall.receiveShadow = true;
-  leftWall.castShadow = true;
-  
-  // Left wall
   const rightWall = new THREE.Mesh(
     new THREE.PlaneGeometry(14, 14),
-    wallMaterial
+    new THREE.MeshStandardMaterial({
+      map: wallTexture,
+      roughness: 0.95,
+      metalness: 0.05,
+      side: THREE.DoubleSide,
+    })
   );
-
   rightWall.rotation.y = -Math.PI / 2;
   rightWall.position.set(7, 3.5, 0);
   rightWall.receiveShadow = true;
-  rightWall.castShadow = true;
 
-  const topWall = new THREE.Mesh(
-  new THREE.PlaneGeometry(14, 14),
-  wallMaterial,
-);
-
-topWall.rotation.x = Math.PI / 2;
-
-topWall.position.set(0, 7, 0);
-
-topWall.receiveShadow = true;
-topWall.castShadow = true;
-
-  const spaceTexture = textureLoader.load("/textures/space.png");
-
-  spaceTexture.colorSpace = THREE.SRGBColorSpace;
-
-  const horizon = new THREE.Mesh(
-    new THREE.PlaneGeometry(40, 20),
-    new THREE.MeshBasicMaterial({
-      map: spaceTexture,
-    })
-  );
-
-  horizon.position.set(0, 7, -10);
-
-  room.add(floor ,rightWall);
+  room.add(floor, rightWall);
 
   return room;
 }

@@ -1,50 +1,76 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nimsara Piumal · Computer Engineering Graduate</title>
+    <meta
+      name="description"
+      content="Portfolio of Nimsara Piumal, Computer Engineering graduate. Full-stack, 3D web and high-performance computing projects, presented as an interactive Three.js desk."
+    />
+    <meta name="author" content="Nimsara Piumal" />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-<head>
-  <meta charset="UTF-8" />
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Social previews (LinkedIn, X, WhatsApp, ...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Nimsara Piumal · Computer Engineering Graduate" />
+    <meta
+      property="og:description"
+      content="An interactive 3D portfolio: projects, skills and a CV delivered by owl post."
+    />
+    <meta property="og:image" content="/profile-removebg.png" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    />
+
     <style>
-    html,
-    body {
-      background: #080808;
-    }
+      html,
+      body {
+        background: #080808;
+      }
+      body {
+        visibility: hidden;
+      }
+      body.ready {
+        visibility: visible;
+      }
+    </style>
+  </head>
 
-    body {
-      visibility: hidden;
-    }
+  <body>
+    <a class="skip-link" href="/cv.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
 
-    body.ready {
-      visibility: visible;
-    }
-  </style>
-  <title>Nimsara Piumal</title>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
 
-</head>
+    <div id="app">
+      <canvas class="webgl" aria-label="Interactive 3D desk with a monitor and a floating letter containing my CV"></canvas>
 
-<body>
-    <div class="start-screen">
-    <div class="orientation-message">
-      <p>Please rotate your device to landscape mode.</p>
+      <div class="loading-screen" role="status">
+        <p>Initializing workspace...</p>
+        <div class="loading-bar" aria-hidden="true"><span></span></div>
+      </div>
+
+      <p class="interaction-hint" aria-hidden="true">Drag to look around · Click the letter for my CV</p>
     </div>
-  </div>
-  <div class="cursor-ring"></div>
-  <div class="cursor-dot"></div>
 
-  <div id="app">
+    <!-- 2D version: portrait phones & browsers without WebGL -->
+    <div class="fallback"></div>
 
-    <canvas class="webgl"></canvas>
+    <noscript>
+      <p style="color: #ddd; padding: 2rem; font-family: sans-serif">
+        Nimsara Piumal, Computer Engineering Graduate.
+        <a href="/cv.pdf" style="color: #9db7c8">Download my CV</a> ·
+        <a href="https://github.com/p1uma1" style="color: #9db7c8">GitHub</a>
+      </p>
+    </noscript>
 
-    <div class="loading-screen">
-      <p>Initializing workspace...</p>
-    </div>
-        <div class="orientation-message">
-      <p>Please rotate your device to landscape mode.</p>
-    </div>
-  </div>
-
-  <script type="module" src="/src/main.js"></script>
-</body>
-
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>

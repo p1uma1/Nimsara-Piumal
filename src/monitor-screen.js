@@ -1,291 +1,133 @@
-
-
 import * as THREE from "three";
 
-let sunGoingToProject = false;
-let sunGoingToHome = false;
+// Small rotating moons rendered inside the monitor UI (two separate canvases).
 
-let sunStartTime = 0;
+const SUN_DURATION = 1; // seconds
+const SUN_RADIUS = Math.hypot(4, 2);
+const SUN_HOME_ANGLE = Math.PI - Math.atan2(2, 4); // light at (-4, 0, -2)
+const SUN_PROJECTS_ANGLE = Math.atan2(2, 4); // light at ( 4, 0, -2)
+const MOON_SPIN = 0.24; // rad / s
+const PAGE_TRANSITION = 1.6; // seconds, matches .monitor-track transition
 
-const SUN_DURATION = 1000; // milliseconds
-const clock = new THREE.Clock();
+const easeInOut = (t) => t * t * (3 - 2 * t);
 
-function initializeLeftMoon(root) {
-    const parent = root.querySelector(".canvas-container");
-    const canvas = root.querySelector(".monitor-canvas");
+const textureLoader = new THREE.TextureLoader();
+let moonTextures = null;
 
-    const width = parent.clientWidth;
-    const height = parent.clientHeight;
+function getMoonTextures() {
+  moonTextures ??= {
+    map: textureLoader.load("/moon.jpg"),
+    bump: textureLoader.load("/moon_bump.jpg"),
+  };
+  return moonTextures;
+}
 
-    const scene = new THREE.Scene();
+function setSunAngle(light, angle) {
+  light.position.set(Math.cos(angle) * SUN_RADIUS, 0, -Math.sin(angle) * SUN_RADIUS);
+}
 
-    const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true
-    });
+function createMoonView(container, canvas, { antialias, bumpScale, alignLeft = false, sunAngle }) {
+  const width = container.clientWidth;
+  const height = container.clientHeight;
 
-    renderer.setSize(width, height, false);
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 2)
-    );
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias });
+  renderer.setSize(width, height, false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const aspect = width / height;
+  const viewHeight = 1;
+  const viewWidth = viewHeight * (width / height);
+  const camera = new THREE.OrthographicCamera(
+    -viewWidth / 2,
+    viewWidth / 2,
+    viewHeight / 2,
+    -viewHeight / 2,
+    0.1,
+    100
+  );
+  camera.position.z = 5;
 
-    const viewHeight = 1;
-    const viewWidth = viewHeight * aspect;
+  const { map, bump } = getMoonTextures();
+  const sphere = new THREE.Mesh(
+    new THREE.SphereGeometry(viewHeight / 2, 64, 64),
+    new THREE.MeshStandardMaterial({
+      map,
+      bumpMap: bump,
+      bumpScale,
+      roughness: 1,
+      metalness: 0,
+    })
+  );
 
-    const camera = new THREE.OrthographicCamera(
-        -viewWidth / 2,
-        viewWidth / 2,
-        viewHeight / 2,
-        -viewHeight / 2,
-        0.1,
-        100
-    );
+  // Left moon is cut in half by the left edge of its container
+  if (alignLeft) sphere.position.x = -viewWidth / 2;
 
-    camera.position.z = 5;
+  const light = new THREE.DirectionalLight(0xffffff, 6);
+  setSunAngle(light, sunAngle);
 
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.add(sphere, light, new THREE.AmbientLight(0xffffff, 0.4));
 
-    const radius = viewHeight / 2;
+  return { renderer, scene, camera, sphere, light };
+}
 
-    // 1. Create a texture loader
-    const textureLoader = new THREE.TextureLoader();
+export function setupMonitorMoons(root) {
+  const left = createMoonView(root.querySelector(".canvas-container"), root.querySelector(".monitor-canvas"), {
+    antialias: true,
+    bumpScale: 0.1,
+    alignLeft: true,
+    sunAngle: SUN_PROJECTS_ANGLE, // lit from the right
+  });
 
-    // 2. Load your image file
-    const myTexture = textureLoader.load('moon.jpg');
+  const middle = createMoonView(
+    root.querySelector(".middle-canvas-container"),
+    root.querySelector(".monitor-canvas-middle"),
+    { antialias: false, bumpScale: 0.02, sunAngle: SUN_HOME_ANGLE }
+  );
 
-    const bumpTexture = textureLoader.load('moon_bump.jpeg');
+  // Sun sweeps around the middle moon when switching pages.
+  let page = "home";
+  let pageChangedAt = -Infinity;
+  let sunAngle = SUN_HOME_ANGLE;
+  let sunTween = null;
 
-    const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(radius, 64, 64),
-        new THREE.MeshStandardMaterial({
-            map: myTexture,
-            bumpMap: bumpTexture,
-            bumpScale: 0.1,
-            roughness: 1.0,
-            metalness: 0.0
-        })
-    );
-    sphere.castShadow = true;
-    sphere.receiveShadow = true;
-
-    sphere.position.x = -viewWidth / 2;
-
-    scene.add(sphere);
-
-    const light = new THREE.DirectionalLight(0xffffff, 6);
-    light.position.set(4, 0, -2);
-    scene.add(light);
-
-
-
-    const ambientLight =
-        new THREE.AmbientLight(0xffffff, 0.4);
-
-    scene.add(ambientLight);
-
-    return {
-        parent,
-        sphere,
-        canvas,
-        scene,
-        camera,
-        renderer
+  window.addEventListener("monitor:navigate", ({ detail }) => {
+    if (detail.page === page) return;
+    page = detail.page;
+    pageChangedAt = performance.now() / 1000;
+    sunTween = {
+      from: sunAngle,
+      to: page === "projects" ? SUN_PROJECTS_ANGLE : SUN_HOME_ANGLE,
+      elapsed: 0,
     };
+  });
+
+  let lastTime = null;
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+
+    const time = now / 1000;
+    const delta = lastTime === null ? 0 : Math.min(time - lastTime, 0.1);
+    lastTime = time;
+
+    if (sunTween) {
+      sunTween.elapsed += delta;
+      const t = Math.min(sunTween.elapsed / SUN_DURATION, 1);
+      sunAngle = THREE.MathUtils.lerp(sunTween.from, sunTween.to, easeInOut(t));
+      setSunAngle(middle.light, sunAngle);
+      if (t >= 1) sunTween = null;
+    }
+
+    middle.sphere.rotateY(MOON_SPIN * delta);
+    middle.renderer.render(middle.scene, middle.camera);
+
+    // The left moon lives on the home page; skip it once the projects page has slid in.
+    const leftVisible = page === "home" || time - pageChangedAt < PAGE_TRANSITION;
+    if (leftVisible) {
+      left.sphere.rotateY(MOON_SPIN * delta);
+      left.renderer.render(left.scene, left.camera);
+    }
+  }
+
+  requestAnimationFrame(tick);
 }
-
-function initializeMiddletMoon(root) {
-    const parent = root.querySelector(".middle-canvas-container");
-    const canvas = root.querySelector(".monitor-canvas-middle");
-
-
-
-
-    const width = parent.clientWidth;
-    const height = parent.clientHeight;
-
-    const scene = new THREE.Scene();
-
-    const renderer = new THREE.WebGLRenderer({
-        canvas
-    });
-
-    renderer.setSize(width, height, false);
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 2)
-    );
-
-    const aspect = width / height;
-
-    const viewHeight = 1;
-    const viewWidth = viewHeight * aspect;
-
-    const camera = new THREE.OrthographicCamera(
-        -viewWidth / 2,
-        viewWidth / 2,
-        viewHeight / 2,
-        -viewHeight / 2,
-        0.1,
-        100
-    );
-
-    camera.position.z = 5;
-
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const radius = viewHeight / 2;
-
-    // 1. Create a texture loader
-    const textureLoader = new THREE.TextureLoader();
-
-    // 2. Load your image file
-    const myTexture = textureLoader.load('moon.jpg');
-
-    const bumpTexture = textureLoader.load('moon_bump.jpeg');
-
-    const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(radius, 64, 64),
-        new THREE.MeshStandardMaterial({
-            map: myTexture,
-            bumpMap: bumpTexture,
-            bumpScale: 0.02,
-            roughness: 1.0,
-            metalness: 0.0
-        })
-    );
-    sphere.castShadow = true;
-    sphere.receiveShadow = true;
-
-    sphere.position.x = 0;
-    sphere.position.y = 0;
-
-    scene.add(sphere);
-
-    const light = new THREE.DirectionalLight(0xffffff, 6);
-    light.position.set(-4, 0, -2);
-    scene.add(light);
-
-
-
-    const ambientLight =
-        new THREE.AmbientLight(0xffffff, 0.4);
-
-    scene.add(ambientLight);
-
-    window.addEventListener("monitor:navigate", (event) => {
-    
-
-        if (event.detail.page === "projects") {
-            sunGoingToProject = true;
-            sunGoingToHome = false;
-            sunStartTime = performance.now();
-        }
-
-        if (event.detail.page === "home") {
-            sunGoingToHome = true;
-            sunGoingToProject = false;
-            sunStartTime = performance.now();
-        }
-    });
-
-    return {
-        parent,
-        sphere,
-        light,
-        canvas,
-        scene,
-        camera,
-        renderer
-    };
-}
-
-
-function setupLeftMoon(root) {
-
-    const {
-        sphere,
-        canvas,
-        scene,
-        camera,
-        renderer,
-    } = initializeLeftMoon(root);
-    renderer.setAnimationLoop(() => {
-
-        sphere.rotateY(0.004);
-        renderer.render(scene, camera);
-    });
-}
-
-function setupMiddleMoon(root) {
-
-    const {
-        sphere,
-        light,
-        canvas,
-        scene,
-        camera,
-        renderer,
-    } = initializeMiddletMoon(root);
-    renderer.setAnimationLoop(() => {
-
-        if (sunGoingToProject) {
-            const elapsed = performance.now() - sunStartTime;
-
-            const progress = Math.min(
-                elapsed / SUN_DURATION,
-                1
-            );
-
-            // move sun using progress
-            /*
-                light.position.set(-4, 0, -2); light.position.set(4, 0, -2);
-                radius^2 = 4^2+2^2
-                light.position.x = Math.cos(angle) * radius; 
-                radius = 4.472135955
-                inital_angle = tan-1(0.5) = 0.463647609
-                angle = PI - 2 * initial_angle = 2.2142974356
-                Θ = progress * angle+ inital_angle
-                light.position.z = Math.sin(angle) * radius;
-            */
-
-            light.position.x = Math.cos(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
-            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
-
-            if (progress >= 1) {
-                sunGoingToProject = false;
-                light.position.set(4, 0, -2);
-            }
-        }
-
-        if (sunGoingToHome) {
-            const elapsed = performance.now() - sunStartTime;
-
-            const progress = Math.min(
-                elapsed / SUN_DURATION,
-                1
-            );
-
-            // move sun using progress
-            /*
-                light.position.set(-4, 0, -2); light.position.set(4, 0, -2);
-                radius^2 = 4^2+2^2
-                light.position.x = Math.cos(angle) * radius; 
-                radius = 4.472135955
-            */
-            light.position.x = Math.cos(progress * 2.2142974356 + 0.463647609) * (4.472135955);
-            light.position.z = Math.sin(progress * 2.2142974356 + 0.463647609) * (-4.472135955);
-
-            if (progress >= 1) {
-                sunGoingToHome = false;
-                light.position.set(-4, 0, -2);
-            }
-        }
-        sphere.rotateY(0.004);
-        renderer.render(scene, camera);
-    });
-}
-
-export { setupLeftMoon, setupMiddleMoon }
