@@ -1,41 +1,24 @@
 .home-page {
-    display: grid;
-
-    grid-template-columns:
-        0.25fr 0.25fr 0.25fr 0.25fr;
-    overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.25fr 0.25fr 0.25fr 0.25fr;
+  overflow: hidden;
 }
 
 .middle-canvas-container {
-
-    border-radius: 40px;
-    z-index: 100;
-    /*
-    415/2 - 40
-    */
-    width: 80px;
-    height: 80px;
-
+  border-radius: 40px;
+  z-index: 100;
+  width: 80px;
+  height: 80px;
 }
 
-.middle-container{
-        position:absolute;
-    /* left: 770px;
-    top: 167.5px; */
-    height: 413.26px;
-    /*
-    810 * 0.25 * 2 = width
-    */
-    width: 405px; 
-    display: flex;
-      justify-content: center;
+.middle-container {
+  position: absolute;
+  height: 413.26px;
+  width: 405px;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  border-color: white;
-  /*
-    810 - 810 * 0.25  = offset
-    */
-    left: 607.5px;
-
+  left: 607.5px;
 }
 
 .monitor-canvas-middle {
@@ -50,8 +33,6 @@
   display: flex;
   justify-content: right;
   align-items: center;
-  border-color: white;
-
 }
 
 .outer-border-middle {
@@ -59,7 +40,7 @@
   align-items: center;
   height: 260px;
   width: 260px;
-  border: var(--border-soft) solid 1px;
+  border: 1px dashed rgba(90, 56, 24, 0.55);
   border-radius: 130px;
   position: relative;
   justify-content: center;
@@ -69,66 +50,48 @@
 .outer-border-middle::after {
   content: "";
   position: absolute;
-
   inset: -2px;
-
-  border: 4px solid white;
+  border: 4px solid #7d1518;
   border-radius: 130px;
-
-  /* starting shape: 0 area */
-  clip-path: polygon(
-    50% 50%,
-    50% 0%,
-    50% 0%
-  );
-
+  clip-path: polygon(50% 50%, 50% 0%, 50% 0%);
   pointer-events: none;
-
   transition: clip-path 1s ease;
 }
 
 .outer-border-middle.active::after {
-  clip-path: polygon(
-    50% 50%,
-    60% 0%,
-    90% 0%
-  );
+  clip-path: polygon(50% 50%, 60% 0%, 90% 0%);
 }
+
 .inner-border-middle {
   height: 160px;
   width: 160px;
   border-radius: 80px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   overflow: visible;
-  background: var(--bg-main);
-
+  background: #17100a;
   position: relative;
   transition: transform 1s ease;
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 0 12px rgba(212, 175, 55, 0.45),
+    0 0 14px rgba(90, 52, 18, 0.35);
 }
 
 .inner-border-middle:hover {
   transform: scale(1.05);
-
   box-shadow:
-    inset 0 0 12px rgba(255,255,255,0.45),
-    0 0 12px rgba(255,255,255,0.15);
+    inset 0 0 16px rgba(212, 175, 55, 0.65),
+    0 0 16px rgba(125, 21, 24, 0.35);
 }
 
 .inner-border-middle::after {
   content: "";
   position: absolute;
-
   inset: -4px;
   border-radius: 50%;
-  border: 7px solid var(--border-strong);
-
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
-
+  border: 6px solid #8c6222;
+  filter: drop-shadow(0 0 4px rgba(184, 134, 45, 0.5));
   clip-path: inset(-10% 50% -10% -10%);
   transform: rotate(0);
   pointer-events: none;
@@ -136,62 +99,29 @@
 }
 
 .inner-border-middle.active::after {
-  content: "";
-  position: absolute;
-
-  inset: -4px;
-  border-radius: 50%;
-  border: 7px solid var(--border-strong);
-
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
-  /* inset(top right bottom left) */
-  /* clip-path: inset(-10% -10% -10% 50%); */
   transform: rotate(-180deg);
-  pointer-events: none;
 }
-
-.inner-border-middle::before {
-  content: "";
-  position: absolute;
-
-  left: 0;
-  top: 50%;
-  transform: translateY(50%);
-
-  width: 20px;
-  height: 40px;
-
-
-
-  pointer-events: none;
-}
-
-
-
-
-
 
 .column-3-center {
-  overflow:visible;
-    display: flex;
+  overflow: visible;
+  display: flex;
   justify-content: center;
   align-items: center;
   height: calc(413.26px - 34px);
 }
 
-  
-.hero-center{
+.hero-center {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.hero-outer{
-    height: 260px;
-  width: 260px;
-  border: var(--border-soft) solid 1px;
-  border-radius: 130px;
-    display: flex;
+.hero-outer {
+  height: 250px;
+  width: 250px;
+  border: 1px dashed rgba(90, 56, 24, 0.55);
+  border-radius: 125px;
+  display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
@@ -200,61 +130,48 @@
 
 .hero-outer::after {
   content: "";
-
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  border: whitesmoke solid 4px;
+  border: #7d1518 solid 4px;
   clip-path: polygon(80% 30%, 100% 30%, 100% 70%, 80% 70%);
-
   pointer-events: none;
   transition: clip-path 1s ease;
 }
 
 .hero-outer.inactive::after {
-  
-  clip-path: polygon(
-    90% 40%,
-    100% 40%,
-    100% 60%,
-    90% 60%
-  );
+  clip-path: polygon(90% 40%, 100% 40%, 100% 60%, 90% 60%);
 }
 
+/* Enchanted moving-portrait medallion in The Daily Prophet */
 .hero-inner {
   width: 140px;
   height: 140px;
-  background: whitesmoke;
-
-
+  background: radial-gradient(circle, #f3e4c3 30%, #c9ae7e 100%);
+  border: 3px double #4a2e14;
   border-radius: 50%;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   overflow: hidden;
   position: relative;
-    box-shadow:
-    0 0 15px rgba(255, 255, 255, 0.8),
-    0 0 35px rgba(255, 255, 255, 0.6),
-    0 0 60px rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 0 0 2px #b8862d,
+    0 6px 18px rgba(45, 25, 10, 0.45);
 }
-
 
 .profile-container {
   width: 160px;
   height: 160px;
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   overflow: visible;
   position: relative;
   z-index: 10;
 }
 
+/* Subtle breathing/floating movement like a magical Harry Potter newspaper photograph */
 .profile-pic {
   transform: translateY(3%);
   width: 140px;
@@ -262,13 +179,30 @@
   max-width: none;
   flex-shrink: 0;
   z-index: -2;
+  filter: sepia(0.55) contrast(1.12) brightness(0.95);
+  animation: magical-portrait 5.5s ease-in-out infinite;
 }
 
-.cloud-pic {
-  position: absolute;
-  bottom: 120px;
-  z-index: 100;
-  width: 140px;
+@keyframes magical-portrait {
+  0%,
+  100% {
+    transform: translateY(3%) scale(1) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(1%) scale(1.045) rotate(1.5deg);
+  }
+}
+
+.introduction h1 {
+  font-size: 22px;
+  line-height: 1.08;
+  color: #1e1107;
+  margin: 2px 0;
+}
+
+.introduction span {
+  color: #4e341d;
+  font-style: italic;
 }
 
 .career {
@@ -277,62 +211,64 @@
 }
 
 .career span {
-  font-weight: 100;
-    transition:
+  font-weight: 600;
+  color: #3a210e;
+  font-style: italic;
+  transition:
     transform 0.25s ease,
     letter-spacing 0.25s ease,
-    opacity 0.25s ease,
+    color 0.25s ease,
     text-shadow 0.25s ease;
 }
-.career span:hover {
- 
-    transform: translateX(6px) scale(1.08);
-  letter-spacing: 1px;
-  opacity: 1;
 
-  text-shadow:
-    0 0 6px rgba(255, 255, 255, 0.5),
-    0 0 15px rgba(255, 255, 255, 0.2);
+.career span:hover {
+  transform: translateX(6px) scale(1.08);
+  letter-spacing: 1px;
+  color: #7d1518;
+  text-shadow: 0 0 8px rgba(184, 134, 45, 0.6);
 }
 
 #job-1 {
   position: absolute;
   top: 35px;
   left: 263px;
-  opacity: 70%;
+  opacity: 80%;
 }
 
 #job-2 {
   position: absolute;
   top: 55px;
   left: 270px;
-  opacity: 80%;
+  opacity: 88%;
 }
+
 #job-3 {
   position: absolute;
   top: 75px;
   left: 275px;
-  opacity: 90%;
+  opacity: 95%;
 }
+
 #job-4 {
   position: absolute;
   top: 95px;
   left: 275px;
-  opacity: 90%;
+  opacity: 95%;
 }
+
 #job-5 {
   position: absolute;
   top: 115px;
   left: 270px;
-  opacity: 80%;
+  opacity: 88%;
 }
+
 #job-6 {
   position: absolute;
   top: 135px;
   left: 263px;
-  opacity: 70%;
+  opacity: 80%;
 }
-
 
 #intro {
   overflow: visible;

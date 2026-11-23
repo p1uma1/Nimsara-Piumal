@@ -14,12 +14,21 @@ export async function startExperience() {
   const progressBar = loadingScreen.querySelector(".loading-bar span");
   const hint = document.querySelector(".interaction-hint");
 
-  const { canvas, scene, camera, renderer, cssRenderer, controls, monitorUI, moon, cvLetter } =
-    await initialize({
-      onProgress: (ratio) => {
-        progressBar.style.transform = `scaleX(${ratio})`;
-      },
-    });
+  const {
+    canvas,
+    scene,
+    camera,
+    renderer,
+    cssRenderer,
+    controls,
+    monitorUI,
+    cvLetter,
+    floatingCandles,
+  } = await initialize({
+    onProgress: (ratio) => {
+      progressBar.style.transform = `scaleX(${ratio})`;
+    },
+  });
 
   // ---------------------------------------------------------------------------
   // Camera
@@ -182,9 +191,8 @@ export async function startExperience() {
 
     if (!updateTween(delta)) controls.update(delta);
 
-    moon.rotateY(0.36 * delta);
-    moon.rotateX(-0.3 * delta);
     cvLetter.update(time, delta, camera);
+    floatingCandles.update(time);
 
     renderer.render(scene, camera);
     cssRenderer.render(scene, camera);
