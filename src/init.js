@@ -12,7 +12,7 @@ import { createLights } from "./world/createLights.js";
 import { createCVLetter } from "./world/createCVLetter.js";
 import { createFloatingCandles } from "./world/createFloatingCandles.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
-import { CV_LETTER_POSITION, INTRO_START } from "./config.js";
+import { CV_LETTER_POSITION, INTRO_START, MONITOR_UI_SCALE } from "./config.js";
 
 function createRenderers(canvas) {
   const renderer = new THREE.WebGLRenderer({
@@ -79,10 +79,45 @@ export async function initialize({ onProgress } = {}) {
   scene.add(monitor, keyboard, mouse, cvLetter.object);
   createLights(scene);
 
-  // Framed Daily Prophet HTML, attached to the wall frame's screen plane
+  // Framed Daily Prophet HTML, synced to the wall frame's screen plane in CSS pixel units
+  // (1 CSS pixel of monitorUI = 1 unit in cssScene, so htmlScreen has matrix3d scale = 1.0
+  // instead of 0.0038, preventing browser compositor perspective texture downscaling/blur).
+  const screenMesh = monitor.getObjectByName("screen");
   const monitorUI = createMonitorUI();
   const htmlScreen = new CSS3DObject(monitorUI);
-  monitor.getObjectByName("screen").add(htmlScreen);
+
+  const cssScene = new THREE.Scene();
+  cssScene.add(htmlScreen);
+  const cssCamera = camera.clone();
+
+  const worldPos = new THREE.Vector3();
+  const worldQuat = new THREE.Quaternion();
+  const worldScale = new THREE.Vector3();
+
+  const rawCssRender = cssRenderer.render.bind(cssRenderer);
+  cssRenderer.render = (_scene, activeCamera) => {
+    screenMesh.updateWorldMatrix(true, false);
+    screenMesh.matrixWorld.decompose(worldPos, worldQuat, worldScale);
+
+    const unitScale = MONITOR_UI_SCALE / worldScale.x;
+
+    htmlScreen.position.copy(worldPos).multiplyScalar(unitScale);
+    htmlScreen.quaternion.copy(worldQuat);
+    htmlScreen.scale.set(1, 1, 1);
+
+    cssCamera.fov = activeCamera.fov;
+    cssCamera.aspect = activeCamera.aspect;
+    cssCamera.near = activeCamera.near * unitScale;
+    cssCamera.far = activeCamera.far * unitScale;
+    cssCamera.updateProjectionMatrix();
+
+    cssCamera.position.copy(activeCamera.position).multiplyScalar(unitScale);
+    cssCamera.quaternion.copy(activeCamera.quaternion);
+    cssCamera.scale.set(1, 1, 1);
+    cssCamera.updateMatrixWorld(true);
+
+    rawCssRender(cssScene, cssCamera);
+  };
 
   // Compile shaders up front so the first frames don't stutter
   await renderer.compileAsync(scene, camera);

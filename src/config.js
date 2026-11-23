@@ -41,3 +41,7 @@ export const ORBIT_LIMITS = {
 
 // Floating CV letter, placed just right of the monitor so it is visible from both camera stages.
 export const CV_LETTER_POSITION = v(0.9, 3.55, 0.3);
+
+// Resolution multiplier for the CSS3D newspaper UI (810x413.26 base layout -> 1944x991.82 px)
+// so text, borders and images stay razor-sharp in fullscreen / Focus Screen mode.
+export const MONITOR_UI_SCALE = 2.4;

@@ -1,6 +1,8 @@
 /* components/MonitorUI.css — The Daily Prophet Magical Newspaper Theme */
 
 :root {
+  --ui-scale: 2.4;
+
   --bg-main: #e4d2ae;
   --bg-panel: #21140b;
   --bg-elevated: #d6bf94;
@@ -28,17 +30,23 @@ span {
   left: 0;
   background: var(--bg-main);
   color: var(--text-main);
-  width: 810px;
-  height: 413.26px;
+  width: calc(810px * var(--ui-scale));
+  height: calc(413.26px * var(--ui-scale));
   opacity: 1;
   backface-visibility: hidden;
   overflow: hidden;
   font-family: "IM Fell English", Georgia, "Times New Roman", serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  border: 2px solid #4a2e14;
-  box-shadow: inset 0 0 36px rgba(74, 42, 16, 0.55);
+  text-rendering: geometricPrecision;
+  border: calc(2px * var(--ui-scale)) solid #4a2e14;
+  box-shadow: inset 0 0 calc(36px * var(--ui-scale)) rgba(74, 42, 16, 0.55);
+}
+
+.monitor-interface {
+  width: 810px;
+  height: 413.26px;
+  zoom: var(--ui-scale);
 }
 
 .monitor-page-content {

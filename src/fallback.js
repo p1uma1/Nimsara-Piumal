@@ -36,12 +36,25 @@ export function renderFallback(container) {
           ${projects
             .map(
               (p) => `
-            <a class="fb-card" href="${p.href}" target="_blank" rel="noopener noreferrer">
-              <img src="${p.image}" alt="" loading="lazy" />
-              <span class="fb-card-type">${p.type}</span>
-              <span class="fb-card-title">${p.title}</span>
-              <span class="fb-card-desc">${p.description}</span>
-            </a>`
+            <article class="fb-card">
+              <a class="fb-card-media" href="${p.liveUrl || p.githubUrl || p.href}" target="_blank" rel="noopener noreferrer">
+                <img src="${p.image}" alt="${p.title} preview" loading="lazy" />
+              </a>
+              <div class="fb-card-body">
+                <span class="fb-card-type">${p.type}</span>
+                <h3 class="fb-card-title">${p.title}</h3>
+                <p class="fb-card-desc">${p.details || p.description}</p>
+                ${
+                  Array.isArray(p.tech) && p.tech.length
+                    ? `<div class="fb-card-tech">${p.tech.map((t) => `<span>${t}</span>`).join("")}</div>`
+                    : ""
+                }
+                <div class="fb-card-links">
+                  ${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : ""}
+                  ${p.githubUrl ? `<a href="${p.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ""}
+                </div>
+              </div>
+            </article>`
             )
             .join("")}
         </div>

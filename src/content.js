@@ -1,5 +1,17 @@
 // Single source of truth for portfolio content.
 // Used by the 3D monitor UI, the floating CV letter and the 2D fallback page.
+//
+// How to add or edit a project:
+//   - title:       Project name
+//   - type:        Short category label shown above the title
+//   - description: Short 1-line summary shown in the grid plaque
+//   - details:     Full paragraph shown in the slide-out right sidebar
+//   - highlights:  Bullet points of key features / achievements in the sidebar
+//   - tech:        Array of tech stack tags shown in the sidebar
+//   - image:       Screenshot path under /public/projects/
+//   - liveUrl:     Optional live demo link (leave "" if none)
+//   - githubUrl:   Optional source code link (leave "" if none)
+//   - href:        Primary fallback link
 
 export const profile = {
   name: "Nimsara Piumal",
@@ -19,31 +31,74 @@ export const socials = [
 
 export const projects = [
   {
+    id: "the-insight",
     title: "The Insight",
-    type: "FULL STACK",
-    description: "E Learning Platform",
+    type: "FULL STACK · MATHS",
+    description: "E-Learning Platform",
+    details:
+      "An e-learning platform with interactive lessons for Physics, Mathematics, and Computer Science",
+    highlights: [
+      "Interactive lessons featuring 2D/3D visualizations, simulations, and quizzes",
+    "Astro SSG with Svelte islands for fast, interactive learning experiences",
+    "Custom course management dashboard for creating and organizing lessons",
+    ],
+    tech: ["Astro","svelte", "TypeScript", "Spring Boot", "PostgreSQL"],
     image: "/projects/delivo.png",
+    liveUrl: "https://nerdlk.netlify.app/",
+    // githubUrl: "https://github.com/p1uma1/delivo",
     href: "https://nerdlk.netlify.app/",
   },
   {
+    id: "ai-landscape-designer",
     title: "AI Landscape Designer",
-    type: "3D / AI",
+    type: "3D Web · AI",
     description: "AI-assisted outdoor design",
+    details:
+      "An interactive 3D landscape planning tool that combines generative AI recommendations with real-time WebGL terrain and foliage visualization.",
+    highlights: [
+      "Interactive 3D scene manipulation for outdoor layouts",
+      "AI-driven plant and layout suggestions based on user preferences",
+    ],
+    tech: ["Three.js", "React", "Python", "FastAPI"],
     image: "/projects/AI_land.png",
+    liveUrl: "",
+    githubUrl: "https://github.com/oshadakavinda/ai-landscape-designer-3d",
     href: "https://github.com/oshadakavinda/ai-landscape-designer-3d",
   },
   {
+    id: "n-body-simulation",
     title: "N-Body Simulation",
-    type: "HPC / CUDA",
+    type: "HPC / CUDA · ASTRONOMY",
     description: "Parallel particle simulation",
+    details:
+      "A high-performance gravitational N-Body simulator accelerated on the GPU with CUDA, computing pairwise particle interactions across thousands of bodies in real time.",
+    highlights: [
+      "Tiled shared-memory CUDA kernels for O(N²) force calculation",
+      "Benchmarked significant speedup over single- and multi-threaded CPU baselines",
+      "Configurable particle counts, time-steps, and softening factors",
+    ],
+    tech: ["CUDA", "C / C++", "Nodejs", "Parallel Computing"],
     image: "/projects/n_body.png",
+    liveUrl: "",
+    githubUrl: "https://github.com/p1uma1/N_Body_Simulation",
     href: "https://github.com/p1uma1/N_Body_Simulation",
   },
   {
+    id: "sinhala-ocr",
     title: "Sinhala OCR",
-    type: "AI / OCR",
+    type: "AI / OCR · IMAGE PROCESSING",
     description: "Text recognition system",
+    details:
+      "An optical character recognition pipeline tailored for printed and scanned Sinhala script, handling complex vowel modifiers and ligatures with deep learning.",
+    highlights: [
+      "Custom preprocessing for skew correction, denoising, and line/character segmentation",
+      "Trained deep classifier for Sinhala base characters and modifier combinations",
+      "Outputs editable Unicode Sinhala text from document scans",
+    ],
+    tech: ["Python", "PyTorch", "OpenCV", "Deep Learning"],
     image: "/projects/sinOCR.png",
+    liveUrl: "",
+    githubUrl: "https://github.com/p1uma1/SinhalaOCR",
     href: "https://github.com/p1uma1/SinhalaOCR",
   },
 ];
