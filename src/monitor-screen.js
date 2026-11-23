@@ -31,6 +31,7 @@ function createMoonView(container, canvas, { antialias, bumpScale, alignLeft = f
   const height = container.clientHeight;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias });
+  renderer.setClearColor(0xae9d5c, 0x38 / 255);
   renderer.setSize(width, height, false);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -67,6 +68,7 @@ function createMoonView(container, canvas, { antialias, bumpScale, alignLeft = f
   setSunAngle(light, sunAngle);
 
   const scene = new THREE.Scene();
+  
   scene.add(sphere, light, new THREE.AmbientLight(0xd49b55, 0.6));
 
   return { renderer, scene, camera, sphere, light };
@@ -79,6 +81,7 @@ export function setupMonitorMoons(root) {
     alignLeft: true,
     sunAngle: SUN_PROJECTS_ANGLE, // lit from the right
   });
+  
 
   const middle = createMoonView(
     root.querySelector(".middle-canvas-container"),
