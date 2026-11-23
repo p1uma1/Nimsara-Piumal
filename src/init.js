@@ -12,7 +12,7 @@ import { createLights } from "./world/createLights.js";
 import { createCVLetter } from "./world/createCVLetter.js";
 import { createFloatingCandles } from "./world/createFloatingCandles.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
-import { CV_LETTER_POSITION, INTRO_START, MONITOR_UI_SCALE } from "./config.js";
+import { CV_LETTER_POSITION, getCameraStages, MONITOR_UI_SCALE } from "./config.js";
 
 function createRenderers(canvas) {
   const renderer = new THREE.WebGLRenderer({
@@ -53,7 +53,7 @@ export async function initialize({ onProgress } = {}) {
   scene.background = new THREE.Color(0x0d0804);
 
   const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.copy(INTRO_START.position);
+  camera.position.copy(getCameraStages().left.position);
   scene.add(camera);
 
   const { renderer, cssRenderer } = createRenderers(canvas);

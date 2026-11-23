@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { initialize } from "./init.js";
 import { setupMonitorMoons } from "./monitor-screen.js";
 import { setCursorHover } from "./cursor.js";
-import { getCameraStages, getStageKey, INTRO_DURATION, ORBIT_LIMITS } from "./config.js";
+import { getCameraStages, getStageKey, ORBIT_LIMITS } from "./config.js";
 
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -181,9 +181,12 @@ export async function startExperience() {
   }
 
   const orbitTarget = applyOrbitLimits();
+  camera.position.copy(stages.left.position);
   controls.target.copy(orbitTarget);
   camera.lookAt(orbitTarget);
-  flyTo(stages.left, INTRO_DURATION);
+  controls.enabled = true;
+  controls.update();
+  hint?.classList.add("visible");
 
   // ---------------------------------------------------------------------------
   // CV letter interaction (hover, click / tap)
@@ -281,7 +284,9 @@ export async function startExperience() {
 
     if (newKey !== stageKey) {
       stageKey = newKey;
-      flyTo(stages.left, 1.2);
+      camera.position.copy(stages.left.position);
+      controls.target.copy(stages.left.target.clone().lerp(stages.right.target, 0.5));
+      controls.update();
     } else if (!tween) {
       controls.update();
     }
