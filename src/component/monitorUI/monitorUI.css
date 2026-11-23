@@ -15,29 +15,12 @@
   --accent: #9db7c8;
 }
 
-.cursor-dot,
-.cursor-ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-}
-
-
-.monitor-nav {
-  display: flex;
-  gap: 12px;
-}
-
 span {
   font-size: xx-small;
   font-weight: lighter;
 }
 
 .monitor-ui {
-  cursor: none;
   z-index: -5;
   position: absolute;
   top: 0;
@@ -112,35 +95,6 @@ span {
   position: relative;
 }
 
-
-.outer-border-middle {
-  display: flex;
-  align-items: center;
-  height: 260px;
-  width: 260px;
-  border: var(--border-soft) solid 1px;
-  border-radius: 130px;
-  position: relative;
-  justify-content: center;
-}
-
-
-
-
-
-.outer-border-middle::after {
-  content: "";
-  position: absolute;
-
-  inset: -2px;
-
-  border: 40px solid white;
-  border-radius: 130px;
-
-  /* reveal only part of the curved border */
-  clip-path: inset(5% 0 85% 0);
-  pointer-events: none;
-}
 
 .home-page,
 .projects-page {

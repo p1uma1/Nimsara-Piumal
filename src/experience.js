@@ -12,6 +12,7 @@ const fallbackMode = window.matchMedia("(orientation: portrait)");
 export async function startExperience() {
   const loadingScreen = document.querySelector(".loading-screen");
   const progressBar = loadingScreen.querySelector(".loading-bar span");
+  const hint = document.querySelector(".interaction-hint");
 
   const { canvas, scene, camera, renderer, cssRenderer, controls, monitorUI, moon, cvLetter } =
     await initialize({
@@ -82,6 +83,7 @@ export async function startExperience() {
       tween = null;
       controls.enabled = true;
       controls.update();
+      hint?.classList.add("visible");
     }
     return true;
   }
@@ -118,6 +120,7 @@ export async function startExperience() {
 
   canvas.addEventListener("pointerdown", (event) => {
     pointerDown = { x: event.clientX, y: event.clientY };
+    hint?.classList.remove("visible");
   });
 
   canvas.addEventListener("pointermove", (event) => {
