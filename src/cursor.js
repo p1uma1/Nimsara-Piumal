@@ -1,6 +1,6 @@
 // Custom cursor (dot + trailing ring). Disabled on touch / coarse pointers.
 
-const HOVER_SELECTOR = "a, button, .card, .clickable";
+const HOVER_SELECTOR = "a, button, .card, .clickable, .tab, .prophet-focus-btn, .screen-focus-btn";
 const finePointer = window.matchMedia("(pointer: fine)");
 
 let dot = null;

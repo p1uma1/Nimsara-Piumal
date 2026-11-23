@@ -21,6 +21,7 @@ export async function startExperience() {
     renderer,
     cssRenderer,
     controls,
+    monitor,
     monitorUI,
     cvLetter,
     floatingCandles,
@@ -31,10 +32,60 @@ export async function startExperience() {
   });
 
   // ---------------------------------------------------------------------------
-  // Camera
+  // Camera & Focus Controller
   // ---------------------------------------------------------------------------
   let stageKey = getStageKey();
   let stages = getCameraStages();
+  let isFocused = false;
+
+  const focusBtn = document.querySelector(".screen-focus-btn");
+  const focusBtnLabel = focusBtn?.querySelector(".sf-label");
+
+  function syncFocusButtonUI() {
+    if (!focusBtn) return;
+    focusBtn.classList.toggle("is-focused", isFocused);
+    focusBtn.setAttribute("aria-pressed", String(isFocused));
+    focusBtn.setAttribute(
+      "aria-label",
+      isFocused ? "Exit screen focus" : "Focus on newspaper screen"
+    );
+    if (focusBtnLabel) {
+      focusBtnLabel.textContent = isFocused ? "Exit Focus" : "Focus Screen";
+    }
+  }
+
+  function getScreenFocusStage() {
+    scene.updateMatrixWorld(true);
+    const screenMesh = monitor.getObjectByName("screen");
+    const target = new THREE.Vector3();
+    screenMesh.getWorldPosition(target);
+
+    const quat = new THREE.Quaternion();
+    screenMesh.getWorldQuaternion(quat);
+    const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(quat).normalize();
+
+    // In PlaneGeometry(810, 413.26), world dimensions:
+    const scale = new THREE.Vector3();
+    screenMesh.getWorldScale(scale);
+    const widthWorld = 810 * scale.x;
+    const heightWorld = 413.26 * scale.y;
+
+    const fovRad = (camera.fov * Math.PI) / 180;
+    const tanHalfFov = Math.tan(fovRad / 2);
+
+    const distH = heightWorld / (2 * tanHalfFov);
+    const distW = widthWorld / (2 * tanHalfFov * camera.aspect);
+
+    // Exact fit so the screen content fills the window
+    const dist = Math.max(distH, distW);
+
+    const toCamera = camera.position.clone().sub(target);
+    if (normal.dot(toCamera) < 0) normal.negate();
+
+    const position = target.clone().add(normal.multiplyScalar(dist));
+
+    return { position, target };
+  }
 
   function applyOrbitLimits() {
     const orbitTarget = stages.left.target.clone().lerp(stages.right.target, 0.5);
@@ -65,7 +116,7 @@ export async function startExperience() {
   // Time-based camera tween (frame-rate independent)
   let tween = null;
 
-  function flyTo(stage, duration) {
+  function flyTo(stage, duration, onComplete) {
     controls.enabled = false;
     tween = {
       fromPosition: camera.position.clone(),
@@ -74,6 +125,7 @@ export async function startExperience() {
       toTarget: stage.target.clone(),
       elapsed: 0,
       duration: reducedMotion.matches ? 0 : duration,
+      onComplete,
     };
   }
 
@@ -89,12 +141,43 @@ export async function startExperience() {
     camera.lookAt(controls.target);
 
     if (t >= 1) {
+      const cb = tween.onComplete;
       tween = null;
-      controls.enabled = true;
-      controls.update();
-      hint?.classList.add("visible");
+      if (cb) {
+        cb();
+      } else {
+        controls.enabled = !isFocused;
+        if (!isFocused) controls.update();
+      }
+      if (!isFocused) hint?.classList.add("visible");
     }
     return true;
+  }
+
+  function setScreenFocus(focus, duration = 1.1) {
+    if (isFocused === focus && !tween) return;
+    isFocused = focus;
+    document.body.classList.toggle("screen-focused", isFocused);
+
+    if (isFocused) {
+      const focusStage = getScreenFocusStage();
+      flyTo(focusStage, duration, () => {
+        controls.enabled = false;
+      });
+    } else {
+      stages = getCameraStages();
+      applyOrbitLimits();
+      flyTo(stages.left, duration, () => {
+        controls.enabled = true;
+        controls.update();
+      });
+    }
+
+    syncFocusButtonUI();
+  }
+
+  function toggleScreenFocus() {
+    setScreenFocus(!isFocused);
   }
 
   const orbitTarget = applyOrbitLimits();
@@ -141,16 +224,38 @@ export async function startExperience() {
 
   canvas.addEventListener("pointerleave", () => updateLetterHover(null));
 
+  function hitTestMonitor(event) {
+    const rect = canvas.getBoundingClientRect();
+    pointer.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1
+    );
+    raycaster.setFromCamera(pointer, camera);
+    return raycaster.intersectObject(monitor, true).length > 0;
+  }
+
   canvas.addEventListener("click", (event) => {
     // Ignore the click that ends an orbit drag
     if (pointerDown && Math.hypot(event.clientX - pointerDown.x, event.clientY - pointerDown.y) > 6) {
       return;
     }
-    if (!hitTestLetter(event)) return;
 
-    cvLetter.open();
-    // Open synchronously inside the user gesture so popup blockers allow it
-    window.open(cvLetter.url, "_blank", "noopener");
+    if (isFocused) {
+      setScreenFocus(false);
+      return;
+    }
+
+    if (hitTestLetter(event)) {
+      cvLetter.open();
+      // Open synchronously inside the user gesture so popup blockers allow it
+      window.open(cvLetter.url, "_blank", "noopener");
+      return;
+    }
+
+    if (hitTestMonitor(event)) {
+      setScreenFocus(true);
+      return;
+    }
   });
 
   // ---------------------------------------------------------------------------
@@ -161,6 +266,14 @@ export async function startExperience() {
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     cssRenderer.setSize(window.innerWidth, window.innerHeight);
+
+    if (isFocused) {
+      const focusStage = getScreenFocusStage();
+      camera.position.copy(focusStage.position);
+      controls.target.copy(focusStage.target);
+      camera.lookAt(controls.target);
+      return;
+    }
 
     const newKey = getStageKey();
     stages = getCameraStages();
@@ -175,6 +288,35 @@ export async function startExperience() {
   }
 
   window.addEventListener("resize", handleResize);
+
+  if (focusBtn) {
+    focusBtn.addEventListener("click", () => toggleScreenFocus());
+  }
+
+  window.addEventListener("portfolio:toggle-focus", () => toggleScreenFocus());
+  window.addEventListener("portfolio:focus-screen", () => setScreenFocus(true));
+  window.addEventListener("portfolio:exit-focus", () => setScreenFocus(false));
+
+  window.addEventListener("keydown", (event) => {
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey
+    ) {
+      return;
+    }
+    if (event.key === "Escape" && isFocused) {
+      setScreenFocus(false);
+      return;
+    }
+    if (event.key.toLowerCase() === "f") {
+      toggleScreenFocus();
+    }
+  });
+
+  syncFocusButtonUI();
 
   // ---------------------------------------------------------------------------
   // Render loop

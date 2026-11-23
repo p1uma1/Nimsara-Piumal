@@ -53,19 +53,21 @@ function createMoonView(container, canvas, { antialias, bumpScale, alignLeft = f
       map,
       bumpMap: bump,
       bumpScale,
-      roughness: 1,
-      metalness: 0,
+      color: 0xf7e2bd, // Warm antique parchment / gold tint
+      roughness: 0.9,
+      metalness: 0.04,
     })
   );
 
   // Left moon is cut in half by the left edge of its container
   if (alignLeft) sphere.position.x = -viewWidth / 2;
 
-  const light = new THREE.DirectionalLight(0xffffff, 6);
+  // Warm sunlight and amber ambient fill matching The Daily Prophet
+  const light = new THREE.DirectionalLight(0xffeed4, 6.2);
   setSunAngle(light, sunAngle);
 
   const scene = new THREE.Scene();
-  scene.add(sphere, light, new THREE.AmbientLight(0xffffff, 0.4));
+  scene.add(sphere, light, new THREE.AmbientLight(0xd49b55, 0.6));
 
   return { renderer, scene, camera, sphere, light };
 }

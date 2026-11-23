@@ -49,15 +49,46 @@
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
 
+    <button
+      type="button"
+      class="screen-focus-btn"
+      aria-label="Focus on screen"
+      aria-pressed="false"
+      title="Focus on screen (F)"
+    >
+      <svg class="sf-icon sf-enter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+        />
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+      </svg>
+      <svg class="sf-icon sf-exit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
+        />
+      </svg>
+      <span class="sf-label">Focus Screen</span>
+    </button>
+
     <div id="app">
       <canvas class="webgl" aria-label="Interactive 3D desk with a monitor and a floating letter containing my CV"></canvas>
 
       <div class="loading-screen" role="status">
-        <p>Unfolding The Daily Prophet...</p>
+        <p>Loading the Workspace</p>
         <div class="loading-bar" aria-hidden="true"><span></span></div>
       </div>
 
-      <p class="interaction-hint" aria-hidden="true">Drag to explore the study · Click the Hogwarts letter for my CV</p>
+      <p class="interaction-hint" aria-hidden="true">Drag to explore · Click the framed paper or press F to focus</p>
     </div>
 
     <!-- 2D version: portrait phones & browsers without WebGL -->

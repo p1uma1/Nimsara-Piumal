@@ -9,6 +9,7 @@
   z-index: 100;
   width: 80px;
   height: 80px;
+  background-color: #ae9d5c38;
 }
 
 .middle-container {
@@ -26,6 +27,13 @@
   display: block;
   width: 100%;
   height: 100%;
+  filter: sepia(0.65) contrast(1.18) brightness(0.96);
+  transition: filter 0.4s ease;
+  background-color: #ae9d5c38;
+}
+
+.inner-border-middle:hover .monitor-canvas-middle {
+  filter: sepia(0.75) contrast(1.24) brightness(1.08);
 }
 
 .column-4-home {
@@ -70,7 +78,7 @@
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: #17100a;
+  background: #ae9d5c38;
   position: relative;
   transition: transform 1s ease;
   box-shadow:

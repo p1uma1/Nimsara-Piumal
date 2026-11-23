@@ -54,5 +54,14 @@ export function createMonitorUI() {
     setPage("projects");
   });
 
+  const prophetFocusBtn = monitorUI.querySelector(".prophet-focus-btn");
+  if (prophetFocusBtn) {
+    prophetFocusBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.dispatchEvent(new CustomEvent("portfolio:toggle-focus"));
+    });
+  }
+
   return monitorUI;
 }
