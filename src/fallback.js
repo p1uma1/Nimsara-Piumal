@@ -9,7 +9,7 @@ export function renderFallback(container) {
     <main class="fallback-inner">
       <header class="fb-hero">
         <img class="fb-avatar" src="/profile-removebg.png" alt="Portrait of ${profile.name}" width="120" height="120" />
-        <p class="fb-hello">Hello, I'm</p>
+        <p class="fb-hello">Hi, I'm</p>
         <h1>${profile.name}</h1>
         <p class="fb-title">${profile.title}</p>
         <p class="fb-tagline">${profile.tagline}</p>

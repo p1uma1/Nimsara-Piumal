@@ -10,7 +10,7 @@ import { createKeyboard } from "./world/createKeyboard.js";
 import { createMouse } from "./world/createMouse.js";
 import { createLights } from "./world/createLights.js";
 import { createCVLetter } from "./world/createCVLetter.js";
-import { createFloatingCandles } from "./world/createFloatingCandles.js";
+// import { createFloatingCandles } from "./world/createFloatingCandles.js";
 import { createMonitorUI } from "./component/monitorUI/monitorUI.js";
 import { CV_LETTER_POSITION, getCameraStages, MONITOR_UI_SCALE } from "./config.js";
 
@@ -62,8 +62,8 @@ export async function initialize({ onProgress } = {}) {
   controls.enabled = false; // enabled after the intro fly-in
 
   // Textured room & desk first so their textures count towards loading progress
-  const floatingCandles = createFloatingCandles();
-  scene.add(createRoom(), createDesk(), floatingCandles.object);
+  // const floatingCandles = createFloatingCandles();
+  scene.add(createRoom(), createDesk());
 
   // Build wall frame, desk artifacts and floating CV letter in parallel
   const [monitor, keyboard, mouse, cvLetter] = await Promise.all([
@@ -132,6 +132,6 @@ export async function initialize({ onProgress } = {}) {
     monitor,
     monitorUI,
     cvLetter,
-    floatingCandles,
+    // floatingCandles,
   };
 }

@@ -339,7 +339,7 @@ export async function startExperience() {
     if (!updateTween(delta)) controls.update(delta);
 
     cvLetter.update(time, delta, camera);
-    floatingCandles.update(time);
+    // floatingCandles.update(time);
 
     renderer.render(scene, camera);
     cssRenderer.render(scene, camera);
