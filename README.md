@@ -1,30 +1,23 @@
-# Three.js Portfolio
+# Nimsara Piumal | Portfolio
 
-A personal portfolio and side project built with Vanilla JavaScript, Three.js, CSS3DRenderer, HTML, and CSS.
+Personal portfolio website for **Nimsara Piumal**, BSc (Hons) Computer Engineering (University of Ruhuna).
 
-The project focuses on experimenting with interactive 3D web experiences while learning more about WebGL and graphics programming.
+Built with a classic editorial light theme using Vite, semantic HTML, modern CSS, and vanilla JavaScript.
 
-## Tech
-
-* Three.js
-* CSS3DRenderer
-* Vanilla JavaScript
-* HTML
-* CSS
-* Vite
-
-## Run Locally
+## Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Inspiration
+## Production Build & Deployment
 
-UI inspired by **[Minh Pham]** — [https://dribbble.com/shots/16604317-Personal-Portfolio-Landing-Page]
-
-The implementation was built independently.
+```bash
+npm run build
+npm run preview
+npm run deploy
+```
 
 ## License
 

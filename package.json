@@ -1,8 +1,8 @@
 {
-  "name": "threejs-portfolio",
-  "version": "0.0.0",
+  "name": "nimsara-piumal-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "description": "A personal portfolio and side project built with Three.js.",
+  "description": "Personal portfolio of Nimsara Piumal, Computer Engineering (University of Ruhuna) and Software Engineer.",
   "author": "Nimsara Piumal",
   "license": "MIT",
   "type": "module",
@@ -10,12 +10,6 @@
     "type": "git",
     "url": "git+https://github.com/p1uma1/threejs-portfolio.git"
   },
-  "keywords": [
-    "threejs",
-    "portfolio",
-    "webgl",
-    "css3drenderer"
-  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -25,8 +19,5 @@
   "devDependencies": {
     "vite": "^8.2.0",
     "wrangler": "^4.125.0"
-  },
-  "dependencies": {
-    "three": "^0.185.1"
   }
 }

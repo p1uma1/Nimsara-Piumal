@@ -3,216 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nimsara Piumal · Computer Engineering Graduate</title>
+    <title>Nimsara Piumal</title>
     <meta
       name="description"
-      content="Portfolio of Nimsara Piumal, Computer Engineering graduate. Full-stack, 3D web and high-performance computing projects, presented as an interactive Three.js desk."
+      content="Nimsara Piumal. Software engineer and Computer Engineering student at the University of Ruhuna."
     />
     <meta name="author" content="Nimsara Piumal" />
-    <meta name="theme-color" content="#080808" />
+    <meta name="theme-color" content="#FAF7F2" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Social previews (LinkedIn, X, WhatsApp, ...) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nimsara Piumal · Computer Engineering Graduate" />
+    <meta property="og:title" content="Nimsara Piumal" />
     <meta
       property="og:description"
-      content="An interactive 3D portfolio: projects, skills and a CV delivered by owl post."
+      content="Software engineer building full-stack web apps, 3D browser tools."
     />
-    <meta property="og:image" content="/profile-removebg.png" />
+    <meta property="og:image" content="/new/profile.webp" />
     <meta name="twitter:card" content="summary" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
     />
-
-    <style>
-      html,
-      body {
-        background: #080808;
-      }
-      body {
-        visibility: hidden;
-      }
-      body.ready {
-        visibility: visible;
-      }
-    </style>
   </head>
-
   <body>
-    <a class="skip-link" href="/cv.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
-
-    <div class="cursor-ring" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true">
-      <svg
-        class="cursor-wand"
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 36 36"
-        aria-hidden="true"
-      >
-        <defs>
-          <radialGradient id="wand-tip-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#fffdf4" stop-opacity="1" />
-            <stop offset="45%" stop-color="#ffe08a" stop-opacity="0.88" />
-            <stop offset="100%" stop-color="#d49b27" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="wand-wood" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d8ad64" />
-            <stop offset="32%" stop-color="#7c471e" />
-            <stop offset="72%" stop-color="#43220c" />
-            <stop offset="100%" stop-color="#221004" />
-          </linearGradient>
-          <linearGradient id="wand-gold" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#8c6222" />
-            <stop offset="50%" stop-color="#ffe39e" />
-            <stop offset="100%" stop-color="#b8862d" />
-          </linearGradient>
-        </defs>
-
-        <!-- Tapered wooden wand shaft from tip (4,4) to handle (32,32) -->
-        <path
-          class="wand-shaft"
-          d="M 3.6 4.5 L 4.5 3.6 L 23.4 20.6 L 20.6 23.4 Z"
-          fill="url(#wand-wood)"
-          stroke="#1c0d04"
-          stroke-width="0.6"
-          stroke-linejoin="round"
-        />
-
-        <!-- Subtle wood highlight along shaft -->
-        <line
-          x1="4.7"
-          y1="4.3"
-          x2="21.8"
-          y2="20.6"
-          stroke="#f3d292"
-          stroke-width="0.55"
-          stroke-linecap="round"
-          opacity="0.65"
-        />
-
-        <!-- Brass collar ring between shaft and grip -->
-        <path
-          d="M 19.8 22.8 L 22.8 19.8 L 24.4 21.4 L 21.4 24.4 Z"
-          fill="url(#wand-gold)"
-          stroke="#2a1406"
-          stroke-width="0.5"
-        />
-
-        <!-- Ornate carved dark-wood handle -->
-        <path
-          d="M 21.2 24.2 L 24.2 21.2 L 32.2 28.8 C 33.2 29.8 33.2 31.4 32.3 32.3 C 31.4 33.2 29.8 33.2 28.8 32.2 Z"
-          fill="#2d1507"
-          stroke="#160a03"
-          stroke-width="0.65"
-          stroke-linejoin="round"
-        />
-
-        <!-- Carved spiral ridges on the handle -->
-        <line
-          x1="23.4"
-          y1="25.8"
-          x2="25.8"
-          y2="23.4"
-          stroke="url(#wand-gold)"
-          stroke-width="0.75"
-          stroke-linecap="round"
-        />
-        <line
-          x1="25.8"
-          y1="28.2"
-          x2="28.2"
-          y2="25.8"
-          stroke="url(#wand-gold)"
-          stroke-width="0.75"
-          stroke-linecap="round"
-        />
-        <line
-          x1="28.2"
-          y1="30.6"
-          x2="30.6"
-          y2="28.2"
-          stroke="url(#wand-gold)"
-          stroke-width="0.75"
-          stroke-linecap="round"
-        />
-
-        <!-- Brass pommel cap -->
-        <circle
-          cx="31.2"
-          cy="31.2"
-          r="1.9"
-          fill="url(#wand-gold)"
-          stroke="#2a1406"
-          stroke-width="0.5"
-        />
-
-        <!-- Lumos spell glow & 4-point star at the tip (4, 4) -->
-        <circle class="wand-lumos-halo" cx="4" cy="4" r="4.2" fill="url(#wand-tip-glow)" />
-        <path
-          class="wand-lumos-star"
-          d="M 4 0.3 L 4.85 3.15 L 7.7 4 L 4.85 4.85 L 4 7.7 L 3.15 4.85 L 0.3 4 L 3.15 3.15 Z"
-          fill="#fff8dc"
-        />
-        <circle cx="4" cy="4" r="1.2" fill="#ffffff" />
-      </svg>
-    </div>
-
-    <button
-      type="button"
-      class="screen-focus-btn"
-      aria-label="Focus on screen"
-      aria-pressed="false"
-      title="Focus on screen (F)"
-    >
-      <svg class="sf-icon sf-enter" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
-        />
-        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-      </svg>
-      <svg class="sf-icon sf-exit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
-        />
-      </svg>
-      <span class="sf-label">Focus Screen</span>
-    </button>
-
-    <div id="app">
-      <canvas class="webgl" aria-label="Interactive 3D desk with a monitor and a floating letter containing my CV"></canvas>
-
-      <div class="loading-screen" role="status">
-        <p>Loading the Workspace</p>
-        <div class="loading-bar" aria-hidden="true"><span></span></div>
-      </div>
-
-      <p class="interaction-hint" aria-hidden="true">Drag to explore · Click the framed paper or press F to focus</p>
-    </div>
-
-    <!-- 2D version: portrait phones & browsers without WebGL -->
-    <div class="fallback"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="app"></div>
 
     <noscript>
-      <p style="color: #ddd; padding: 2rem; font-family: sans-serif">
-        Nimsara Piumal, Computer Engineering Graduate.
-        <a href="/cv.pdf" style="color: #9db7c8">Download my CV</a> ·
-        <a href="https://github.com/p1uma1" style="color: #9db7c8">GitHub</a>
-      </p>
+      <main style="max-width: 680px; margin: 4rem auto; padding: 0 1.5rem; font-family: Georgia, serif; color: #161616; line-height: 1.65;">
+        <h1>Nimsara Piumal</h1>
+        <p>Software engineer. BSc (Hons) Computer Engineering at the University of Ruhuna (coursework completed, GPA 3.60, final semester pending).</p>
+        <p>
+          <a href="/cv.pdf">CV (PDF)</a> ·
+          <a href="mailto:nimsarapiumalsac@gmail.com">nimsarapiumalsac@gmail.com</a> ·
+          <a href="https://github.com/p1uma1">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/nimsara-piumal-uor">LinkedIn</a>
+        </p>
+      </main>
     </noscript>
 
     <script type="module" src="/src/main.js"></script>

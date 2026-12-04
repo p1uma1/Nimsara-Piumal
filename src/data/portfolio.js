@@ -1,0 +1,177 @@
+export const profile = {
+  name: "Nimsara Piumal",
+  role: "Software Engineer · Computer Engineering",
+  intro:
+    "Software engineer from Sri Lanka. Finished BSc (Hons) Computer Engineering coursework at the University of Ruhuna (3.60 GPA, final semester pending).",
+  email: "nimsarapiumalsac@gmail.com",
+  phone: "+94 70 3522 847",
+  phoneHref: "tel:+94703522847",
+  cvUrl: "/cv.pdf",
+  socials: [
+    { label: "GitHub", href: "https://github.com/p1uma1" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/nimsara-piumal-uor" },
+  ],
+  heroPhoto: {
+    src: "/new/profile.webp",
+    alt: "Nimsara Piumal",
+    caption: "Nimsara Piumal",
+    position: "50% 25%",
+  },
+  philosophy: {
+    heading: "How I Build",
+    paragraphs: [
+      "I build full-stack web apps, and AI-driven tools. On personal projects I keep AI minimal to learn deeply; on commercial work I use it to ship faster.",
+    ],
+  },
+  internPhoto: {
+    src: "/new/intern.jpeg",
+    alt: "With the engineering team at Central Finance Company PLC, Colombo 02",
+    caption: "Central Finance Company PLC, Colombo 02",
+    position: "55% 42%",
+  },
+  campusPhoto: {
+    src: "/new/uni.jpeg",
+    alt: "With friends at the Faculty of Engineering, University of Ruhuna",
+    caption: "Faculty of Engineering, University of Ruhuna",
+    position: "50% 34%",
+  },
+};
+
+export const projects = [
+  {
+    id: "the-insight",
+    title: "The Insight",
+    year: "2026",
+    summary: "Interactive Physics, Maths, and CS e-learning site with 2D/3D simulations.",
+    details:
+      "A live e-learning site built around visual explanations and interactive simulations. Public frontend runs on Astro and Svelte, backed by a Spring Boot REST API and a separate SvelteKit admin portal.",
+    highlights: [
+      "Interactive 2D/3D physics simulations, visual explanations, and quizzes.",
+      "Spring Boot + PostgreSQL REST API for courses, modules, and lessons.",
+      "Separate SvelteKit admin app with auth and media uploads.",
+      "Deployed across Netlify (web), Render (API), and Cloudflare (admin).",
+    ],
+    tech: ["Astro", "Svelte", "TypeScript", "Three.js", "Spring Boot", "PostgreSQL"],
+    image: "/projects/the-insight.png",
+    link: { label: "Live", href: "https://nerdlk.netlify.app/" },
+  },
+  {
+    id: "ai-landscape-designer",
+    title: "AI Landscape Designer 3D",
+    year: "2026",
+    summary: "3D outdoor layout planner using Gemini API and React Three Fiber.",
+    details:
+      "Describe outdoor requirements in plain text and inspect the generated 2D plan, 3D layout, and walkthrough directly in the browser.",
+    highlights: [
+      "Uses the Gemini API to generate outdoor layouts and plant choices.",
+      "Interactive 3D scene manipulation and walkthroughs in React Three Fiber.",
+      "Python FastAPI backend handling prompt generation and layout updates.",
+    ],
+    tech: ["React", "Three.js", "Python", "FastAPI", "Gemini API"],
+    image: "/projects/AI_land.png",
+    link: { label: "GitHub", href: "https://github.com/oshadakavinda/ai-landscape-designer-3d" },
+  },
+  {
+    id: "sinhala-ocr",
+    title: "Sinhala OCR Studio",
+    year: "2026",
+    summary: "Sinhala text recognition using Vision Transformer and TrOCR.",
+    details:
+      "OCR pipeline for printed and handwritten Sinhala script supporting line, document, and character modes, outputting editable Unicode text.",
+    highlights: [
+      "Vision Transformer encoder with a TrOCR decoder trained for Sinhala script.",
+      "OpenCV preprocessing for skew correction, denoising, and segmentation.",
+      "FastAPI inference backend paired with a React studio UI.",
+    ],
+    tech: ["Python", "PyTorch", "TrOCR", "OpenCV", "FastAPI", "React"],
+    image: "/projects/sinOCR.png",
+    link: { label: "GitHub", href: "https://github.com/p1uma1/SinhalaOCR" },
+  },
+  {
+    id: "n-body-simulation",
+    title: "N-Body Simulation",
+    year: "2024",
+    summary: "3D gravitational N-body simulator across C++, OpenMP, MPI, and CUDA.",
+    details:
+      "Pairwise gravitational particle simulator comparing serial, multithreaded, distributed, and GPU implementations with live WebSocket streaming to Three.js.",
+    highlights: [
+      "Tiled shared-memory CUDA kernels for parallel O(N²) force calculation.",
+      "Benchmarked serial C++, POSIX Threads, OpenMP, MPI, and CUDA backends.",
+      "Node.js WebSocket server streaming live particle positions to Three.js.",
+    ],
+    tech: ["C++", "CUDA", "OpenMP", "MPI", "Node.js", "Three.js"],
+    image: "/projects/n_body.png",
+    link: { label: "GitHub", href: "https://github.com/p1uma1/N_Body_Simulation" },
+  },
+  {
+    id: "delivery-management-platform",
+    title: "Delivery Management Platform",
+    year: "2026",
+    summary: "Node.js microservices with Google OAuth 2.0, RabbitMQ, and AKS CI/CD.",
+    details:
+      "Multi-service delivery platform built with Express, PostgreSQL, and RabbitMQ, containerized with Docker and deployed to Azure Kubernetes Service via GitHub Actions.",
+    highlights: [
+      "Decoupled services communicating over RabbitMQ with PostgreSQL storage.",
+      "Google OAuth 2.0 authentication with session and refresh-token handling.",
+      "Automated Docker deployments to Azure Kubernetes Service (3 replicas).",
+    ],
+    tech: ["React", "TypeScript", "Node.js", "PostgreSQL", "RabbitMQ", "Docker", "AKS"],
+    image: null,
+    link: null,
+  },
+  {
+    id: "sand2text",
+    title: "Sand2Text",
+    year: "2026",
+    summary: "JS library for particle text morphing on HTML5 Canvas.",
+    details:
+      "Published npm package built on the HTML5 Canvas API with a minimal configuration API for ES modules and standalone browser scripts.",
+    highlights: [
+      "Simple API for live text updates, particle config, and custom animations.",
+      "Responsive mouse-interaction physics on HTML5 Canvas.",
+      "Bundled with Vite for ES module and browser-script usage.",
+    ],
+    tech: ["JavaScript", "HTML Canvas", "Vite"],
+    image: null,
+    link: { label: "npm", href: "https://www.npmjs.com/package/sand2text" },
+  },
+];
+
+export const experience = [
+  {
+    role: "Trainee Software Engineer",
+    org: "Central Finance Company PLC",
+    period: "Jun - Dec 2025",
+    location: "Colombo 02",
+    points: [
+      "Maintained the Java, Spring Boot, Angular, and Oracle vehicle-hiring system.",
+      "Refactored legacy fee-calculation logic for updated business rules.",
+      "Built an internal project management platform.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    degree: "BSc (Hons) Computer Engineering",
+    school: "University of Ruhuna",
+    schoolUrl: "https://www.eng.ruh.ac.lk/",
+    period: "2022 - 2026",
+    detail: "Coursework completed · GPA 3.60 / 4.00 (final sem pending)",
+  },
+  {
+    degree: "GCE A/L (Physical Science)",
+    school: "St. Anne's College, Kurunegala",
+    schoolUrl: null,
+    period: "2012 - 2020",
+    detail: "Maths A · Physics A · Chemistry B · Z-score 1.88",
+  },
+];
+
+export const stack = [
+  { label: "Languages", items: "C++, Java, TypeScript, JavaScript, Python, Dart" },
+  { label: "Frontend", items: "React, Angular, Astro, SvelteKit, Three.js" },
+  { label: "Backend", items: "Spring Boot, Node.js, Express, FastAPI" },
+  { label: "Data & Cloud", items: "PostgreSQL, Oracle, MongoDB, Docker, Azure, AKS" },
+  { label: "Messaging & HPC", items: "Kafka, RabbitMQ, CUDA, Pthreads, OpenMP, MPI" },
+];
