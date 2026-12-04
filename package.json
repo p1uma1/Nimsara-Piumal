@@ -8,7 +8,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/p1uma1/threejs-portfolio.git"
+    "url": "git+https://github.com/p1uma1/Nimsara-Piumal.git"
   },
   "scripts": {
     "dev": "vite",

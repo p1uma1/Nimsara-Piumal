@@ -1,3 +1,5 @@
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const profile = {
   name: "Nimsara Piumal",
   role: "Software Engineer · Computer Engineering",
@@ -6,13 +8,13 @@ export const profile = {
   email: "nimsarapiumalsac@gmail.com",
   phone: "+94 70 3522 847",
   phoneHref: "tel:+94703522847",
-  cvUrl: "/cv.pdf",
+  cvUrl: asset("cv.pdf"),
   socials: [
     { label: "GitHub", href: "https://github.com/p1uma1" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/nimsara-piumal-uor" },
   ],
   heroPhoto: {
-    src: "/new/profile.webp",
+    src: asset("new/profile.webp"),
     alt: "Nimsara Piumal",
     caption: "Nimsara Piumal",
     position: "50% 25%",
@@ -24,13 +26,13 @@ export const profile = {
     ],
   },
   internPhoto: {
-    src: "/new/intern.jpeg",
+    src: asset("new/intern.jpeg"),
     alt: "With the engineering team at Central Finance Company PLC, Colombo 02",
     caption: "Central Finance Company PLC, Colombo 02",
     position: "55% 42%",
   },
   campusPhoto: {
-    src: "/new/uni.jpeg",
+    src: asset("new/uni.jpeg"),
     alt: "With friends at the Faculty of Engineering, University of Ruhuna",
     caption: "Faculty of Engineering, University of Ruhuna",
     position: "50% 34%",
@@ -52,7 +54,7 @@ export const projects = [
       "Deployed across Netlify (web), Render (API), and Cloudflare (admin).",
     ],
     tech: ["Astro", "Svelte", "TypeScript", "Three.js", "Spring Boot", "PostgreSQL"],
-    image: "/projects/the-insight.png",
+    image: asset("projects/the-insight.png"),
     link: { label: "Live", href: "https://nerdlk.netlify.app/" },
   },
   {
@@ -68,7 +70,7 @@ export const projects = [
       "Python FastAPI backend handling prompt generation and layout updates.",
     ],
     tech: ["React", "Three.js", "Python", "FastAPI", "Gemini API"],
-    image: "/projects/AI_land.png",
+    image: asset("projects/AI_land.png"),
     link: { label: "GitHub", href: "https://github.com/oshadakavinda/ai-landscape-designer-3d" },
   },
   {
@@ -84,7 +86,7 @@ export const projects = [
       "FastAPI inference backend paired with a React studio UI.",
     ],
     tech: ["Python", "PyTorch", "TrOCR", "OpenCV", "FastAPI", "React"],
-    image: "/projects/sinOCR.png",
+    image: asset("projects/sinOCR.png"),
     link: { label: "GitHub", href: "https://github.com/p1uma1/SinhalaOCR" },
   },
   {
@@ -100,7 +102,7 @@ export const projects = [
       "Node.js WebSocket server streaming live particle positions to Three.js.",
     ],
     tech: ["C++", "CUDA", "OpenMP", "MPI", "Node.js", "Three.js"],
-    image: "/projects/n_body.png",
+    image: asset("projects/n_body.png"),
     link: { label: "GitHub", href: "https://github.com/p1uma1/N_Body_Simulation" },
   },
   {
