@@ -4,7 +4,7 @@ export const profile = {
   name: "Nimsara Piumal",
   role: "Software Engineer · Computer Engineering",
   intro:
-    "Software engineer from Sri Lanka. Finished BSc (Hons) Computer Engineering coursework at the University of Ruhuna (3.60 GPA, final semester pending).",
+    "Software engineer from Sri Lanka. Finished BSc (Hons) Computer Engineering coursework at the University of Ruhuna.",
   email: "nimsarapiumalsac@gmail.com",
   phone: "+94 70 3522 847",
   phoneHref: "tel:+94703522847",
