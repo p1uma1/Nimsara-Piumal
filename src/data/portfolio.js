@@ -22,7 +22,7 @@ export const profile = {
   philosophy: {
     heading: "How I Build",
     paragraphs: [
-      "I build full-stack web apps, and AI-driven tools. On personal projects I keep AI minimal to learn deeply; on commercial work I use it to ship faster.",
+      "I build full-stack web apps, mobile apps, and 3d web experiences. On personal projects I keep AI minimal to learn deeply; on commercial work I use it to ship faster.",
     ],
   },
   internPhoto: {
@@ -33,7 +33,7 @@ export const profile = {
   },
   campusPhoto: {
     src: asset("new/uni.jpeg"),
-    alt: "With friends at the Faculty of Engineering, University of Ruhuna",
+    alt: "Faculty of Engineering, University of Ruhuna",
     caption: "Faculty of Engineering, University of Ruhuna",
     position: "50% 34%",
   },
