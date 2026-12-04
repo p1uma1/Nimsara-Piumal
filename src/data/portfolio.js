@@ -1,4 +1,5 @@
-const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+const BASE = import.meta.env?.BASE_URL ?? "/Nimsara-Piumal/";
+const asset = (path) => `${BASE}${path}`;
 
 export const profile = {
   name: "Nimsara Piumal",

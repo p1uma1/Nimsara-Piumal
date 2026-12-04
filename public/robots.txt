@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://p1uma1.github.io/Nimsara-Piumal/sitemap.xml
