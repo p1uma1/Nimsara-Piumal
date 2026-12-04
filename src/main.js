@@ -78,7 +78,7 @@ function bindEvents() {
       modalList.innerHTML = project.highlights.map((h) => `<li>${esc(h)}</li>`).join("");
       modalTech.textContent = project.tech.join(" · ");
       modalLink.innerHTML = project.link
-        ? `<a class="ul-link" href="${project.link.href}" target="_blank" rel="noopener noreferrer">${esc(project.link.label)} ↗</a>`
+        ? `<a class="ul-link" href="${project.link.href}" target="_blank" rel="noopener noreferrer">${esc(project.link.label)}</a>`
         : "";
 
       if (project.image) {

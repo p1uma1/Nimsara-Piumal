@@ -20,7 +20,7 @@ export function renderPageHtml() {
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
-          <a href="${profile.cvUrl}" target="_blank" rel="noopener">CV ↗</a>
+          <a href="${profile.cvUrl}" target="_blank" rel="noopener">CV </a>
           <a href="mailto:${profile.email}">Email</a>
         </nav>
 
@@ -49,11 +49,11 @@ export function renderPageHtml() {
             <p class="intro-copy">${esc(profile.intro)}</p>
 
             <div class="inline-links">
-              <a class="cv-pill" href="${profile.cvUrl}" target="_blank" rel="noopener">View CV (PDF) ↗</a>
+              <a class="cv-pill" href="${profile.cvUrl}" target="_blank" rel="noopener">View CV (PDF)</a>
               ${profile.socials
                 .map(
                   (s) =>
-                    `<a class="ul-link" href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`
+                    `<a class="ul-link" href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`
                 )
                 .join("")}
               <a class="ul-link" href="mailto:${profile.email}">${esc(profile.email)}</a>
@@ -113,7 +113,7 @@ export function renderPageHtml() {
                   <span class="work-tech">${esc(p.tech.slice(0, 4).join(" · "))}</span>
                   ${
                     p.link
-                      ? `<a class="work-ext" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} ↗</a>`
+                      ? `<a class="work-ext" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} </a>`
                       : ""
                   }
                 </div>
@@ -142,7 +142,7 @@ export function renderPageHtml() {
                 <div class="other-row-right">
                   ${
                     p.link
-                      ? `<a class="work-ext" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} ↗</a>`
+                      ? `<a class="work-ext" href="${p.link.href}" target="_blank" rel="noopener noreferrer">${esc(p.link.label)} </a>`
                       : ""
                   }
                   <span class="work-year">${esc(p.year)}</span>
@@ -307,12 +307,12 @@ export function renderPageHtml() {
       </nav>
 
       <div class="drawer-foot">
-        <a class="cv-pill" href="${profile.cvUrl}" target="_blank" rel="noopener">View CV (PDF) ↗</a>
+        <a class="cv-pill" href="${profile.cvUrl}" target="_blank" rel="noopener">View CV (PDF) </a>
         <div class="drawer-links">
           ${profile.socials
             .map(
               (s) =>
-                `<a class="ul-link" href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>`
+                `<a class="ul-link" href="${s.href}" target="_blank" rel="noopener noreferrer">${esc(s.label)} </a>`
             )
             .join("")}
           <a class="ul-link" href="mailto:${profile.email}">Email</a>
