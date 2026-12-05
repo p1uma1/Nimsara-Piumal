@@ -92,6 +92,18 @@ button {
   border-radius: 4px;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Page Frame */
 .page {
   width: 100%;
@@ -472,6 +484,279 @@ button {
 
 .story-copy:last-child {
   margin-bottom: 0;
+}
+
+/* Featured Open-Source Library (Sand2Text) */
+.sand-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 2.25rem;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 14px 34px -22px rgba(45, 32, 20, 0.16);
+}
+
+.sand-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sand-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.sand-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  border: 1px solid rgba(31, 77, 60, 0.2);
+  color: var(--forest);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.sand-stat-badge svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.sand-meta-tag {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.sand-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.sand-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.sand-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 1.35rem;
+  background: var(--linen);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.sand-install-code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.sand-prompt {
+  color: var(--accent);
+  margin-right: 0.25rem;
+  user-select: none;
+}
+
+.sand-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+.sand-details-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+}
+
+.sand-stage {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  background: #161412;
+  box-shadow: 0 12px 30px -18px rgba(26, 23, 21, 0.35);
+}
+
+.sand-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(255, 252, 247, 0.03);
+  border-bottom: 1px solid rgba(255, 252, 247, 0.08);
+}
+
+.sand-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.sand-chip {
+  background: rgba(255, 252, 247, 0.06);
+  border: 1px solid rgba(255, 252, 247, 0.14);
+  color: rgba(250, 247, 242, 0.82);
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.69rem;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.sand-chip:hover {
+  background: rgba(255, 252, 247, 0.14);
+  color: #fff;
+}
+
+.sand-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fffdf9;
+}
+
+.sand-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background: radial-gradient(circle at 50% 48%, #221e1a 0%, #141210 78%);
+}
+
+.sand-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.sand-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+}
+
+.sand-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sand-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  transition: border-color 0.16s var(--ease);
+}
+
+.sand-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.sand-morph-btn {
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--forest);
+  color: #fffdf9;
+  font-size: 0.82rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  transition: background-color 0.16s var(--ease);
+}
+
+.sand-morph-btn:hover {
+  background: var(--forest-hover);
+}
+
+.sand-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sand-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.sand-fx-btn,
+.sand-scatter-btn {
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.sand-fx-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sand-fx-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fffdf9;
+}
+
+.sand-scatter-btn {
+  background: var(--terracotta-soft);
+  border-color: rgba(161, 61, 45, 0.28);
+  color: var(--accent);
+}
+
+.sand-scatter-btn:hover,
+.sand-scatter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fffdf9;
 }
 
 /* Visual Projects Grid */
@@ -942,11 +1227,16 @@ button {
 /* Responsive */
 @media (max-width: 920px) {
   .hero,
+  .sand-showcase,
   .text-split,
   .story-split--photo-left,
   .story-split--photo-right {
     grid-template-columns: 1fr;
     gap: 1.85rem;
+  }
+
+  .sand-showcase {
+    padding: 1.5rem;
   }
 
   /* Keep photo placement consistent across every section: always below title & content */
@@ -1034,6 +1324,24 @@ button {
   .work-grid {
     grid-template-columns: 1fr;
     gap: 1.6rem;
+  }
+
+  .sand-showcase {
+    padding: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .sand-canvas-wrap {
+    height: 195px;
+  }
+
+  .sand-desc {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .sand-install-code {
+    font-size: 0.76rem;
   }
 
   .work-summary,

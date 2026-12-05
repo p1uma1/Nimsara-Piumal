@@ -1,4 +1,4 @@
-import { profile, projects, experience, education, stack } from "./data/portfolio.js";
+import { profile, featuredLibrary, projects, experience, education, stack } from "./data/portfolio.js";
 
 export function esc(value) {
   return String(value)
@@ -10,13 +10,14 @@ export function esc(value) {
 
 export function renderPageHtml() {
   const visualProjects = projects.filter((p) => p.image);
-  const otherProjects = projects.filter((p) => !p.image);
+  const otherProjects = projects.filter((p) => !p.image && !p.featured);
 
   return `
     <div class="page">
       <header class="topbar" id="top">
         <a class="site-name" href="#top">${esc(profile.name)}</a>
         <nav class="topnav" aria-label="Navigation">
+          <a href="#sand2text">Sand2Text</a>
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
@@ -77,7 +78,115 @@ export function renderPageHtml() {
           </button>
         </section>
 
-        <!-- Chapter 2: Selected Work -->
+        <!-- Chapter 2: Featured Open-Source Library -->
+        <section class="block" id="sand2text" aria-labelledby="sand2text-heading">
+          <div class="block-head">
+            <h2 class="block-heading" id="sand2text-heading">Open Source</h2>
+            <span class="block-note">Published npm library · ${esc(featuredLibrary.downloads)} downloads</span>
+          </div>
+
+          <div class="sand-showcase">
+            <div class="sand-info">
+              <div class="sand-badges">
+                <span class="sand-stat-badge">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 2.5v7.5" />
+                    <path d="M5 7.5 8 10.5 11 7.5" />
+                    <path d="M2.5 13h11" />
+                  </svg>
+                  ${esc(featuredLibrary.downloads)} npm downloads
+                </span>
+                <span class="sand-meta-tag">v${esc(featuredLibrary.version)} · Zero deps · MIT</span>
+              </div>
+
+              <h3 class="sand-title">${esc(featuredLibrary.name)}</h3>
+              <p class="sand-desc">${esc(featuredLibrary.description)}</p>
+
+              <div class="sand-install">
+                <code class="sand-install-code"><span class="sand-prompt" aria-hidden="true">$</span> ${esc(featuredLibrary.installCmd)}</code>
+                <button
+                  type="button"
+                  class="copy-inline"
+                  id="copy-sand-install"
+                  data-copy-cmd="${esc(featuredLibrary.installCmd)}"
+                >copy</button>
+              </div>
+
+              <div class="sand-actions">
+                <a class="cv-pill" href="${featuredLibrary.npmUrl}" target="_blank" rel="noopener noreferrer">View on npm</a>
+                <a class="ul-link" href="${featuredLibrary.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <button type="button" class="ul-link sand-details-btn" data-open-project="${featuredLibrary.id}">Details</button>
+              </div>
+            </div>
+
+            <div class="sand-stage">
+              <div class="sand-stage-head">
+                <div class="sand-presets" role="group" aria-label="Sample text presets">
+                  ${featuredLibrary.presets
+                    .map(
+                      (preset, idx) => `
+                    <button
+                      type="button"
+                      class="sand-chip${idx === 0 ? " is-active" : ""}"
+                      data-sand-preset="${esc(preset)}"
+                      aria-pressed="${idx === 0 ? "true" : "false"}"
+                    >${esc(preset)}</button>`
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="sand-canvas-wrap">
+                <canvas
+                  id="sand2text-canvas"
+                  class="sand-canvas"
+                  aria-label="Interactive Sand2Text particle canvas"
+                ></canvas>
+              </div>
+
+              <div class="sand-controls">
+                <form class="sand-form" id="sand-text-form">
+                  <label class="sr-only" for="sand-text-input">Text to morph into particles</label>
+                  <input
+                    id="sand-text-input"
+                    class="sand-input"
+                    type="text"
+                    value="${esc(featuredLibrary.presets[0])}"
+                    maxlength="18"
+                    placeholder="Type text..."
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button type="submit" class="sand-morph-btn">Morph</button>
+                </form>
+
+                <div class="sand-control-row">
+                  <div class="sand-effects" role="group" aria-label="Particle effect">
+                    ${featuredLibrary.effects
+                      .map(
+                        (fx, idx) => `
+                      <button
+                        type="button"
+                        class="sand-fx-btn${idx === 0 ? " is-active" : ""}"
+                        data-sand-effect="${esc(fx.id)}"
+                        aria-pressed="${idx === 0 ? "true" : "false"}"
+                      >${esc(fx.label)}</button>`
+                      )
+                      .join("")}
+                  </div>
+                  <button
+                    type="button"
+                    class="sand-scatter-btn"
+                    id="sand-scatter-btn"
+                    aria-pressed="false"
+                  >Scatter</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter 3: Selected Work -->
         <section class="block" id="work" aria-labelledby="work-heading">
           <div class="block-head">
             <h2 class="block-heading" id="work-heading">Selected Work</h2>
@@ -300,6 +409,7 @@ export function renderPageHtml() {
       </div>
 
       <nav class="drawer-nav">
+        <a href="#sand2text" data-drawer-link>Sand2Text</a>
         <a href="#work" data-drawer-link>Work</a>
         <a href="#approach" data-drawer-link>How I Build</a>
         <a href="#experience" data-drawer-link>Experience</a>

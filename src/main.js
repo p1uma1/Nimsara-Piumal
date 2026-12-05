@@ -1,6 +1,7 @@
 import "./styles/main.css";
 import { profile, projects } from "./data/portfolio.js";
 import { esc, renderPageHtml } from "./render.js";
+import { initSand2TextDemo } from "./sand2textDemo.js";
 
 const storyPhotos = {
   hero: profile.heroPhoto,
@@ -77,9 +78,13 @@ function bindEvents() {
       modalDesc.textContent = project.details;
       modalList.innerHTML = project.highlights.map((h) => `<li>${esc(h)}</li>`).join("");
       modalTech.textContent = project.tech.join(" · ");
-      modalLink.innerHTML = project.link
-        ? `<a class="ul-link" href="${project.link.href}" target="_blank" rel="noopener noreferrer">${esc(project.link.label)}</a>`
-        : "";
+      const links = [project.link, project.secondaryLink].filter(Boolean);
+      modalLink.innerHTML = links
+        .map(
+          (l) =>
+            `<a class="ul-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`
+        )
+        .join(" · ");
 
       if (project.image) {
         modalImg.src = project.image;
@@ -134,3 +139,4 @@ function bindEvents() {
 
 mount();
 bindEvents();
+initSand2TextDemo();

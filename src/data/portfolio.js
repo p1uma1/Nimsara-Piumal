@@ -40,6 +40,28 @@ export const profile = {
   },
 };
 
+export const featuredLibrary = {
+  id: "sand2text",
+  name: "Sand2Text",
+  packageName: "sand2text",
+  version: "1.0.1",
+  downloads: "500+",
+  year: "2026",
+  installCmd: "npm install sand2text",
+  description:
+    "Lightweight, zero-dependency JavaScript library for interactive particle text morphing on HTML5 Canvas. Type any text, scatter grains with your cursor, or switch animation effects in real time.",
+  npmUrl: "https://www.npmjs.com/package/sand2text",
+  githubUrl: "https://github.com/p1uma1/SandToText",
+  presets: ["Sand2Text", "500+ Downloads", "Canvas", "Nimsara"],
+  effects: [
+    { id: "default", label: "Default" },
+    { id: "wave", label: "Wave" },
+    { id: "pulse", label: "Pulse" },
+    { id: "blink", label: "Blink" },
+    { id: "flicker", label: "Flicker" },
+  ],
+};
+
 export const projects = [
   {
     id: "the-insight",
@@ -126,17 +148,20 @@ export const projects = [
     id: "sand2text",
     title: "Sand2Text",
     year: "2026",
-    summary: "JS library for particle text morphing on HTML5 Canvas.",
+    featured: true,
+    summary: "Zero-dependency JS library for particle text morphing on HTML5 Canvas (500+ npm downloads).",
     details:
-      "Published npm package built on the HTML5 Canvas API with a minimal configuration API for ES modules and standalone browser scripts.",
+      "Published npm package with 500+ downloads built on the HTML5 Canvas API. Provides a minimal configuration API for live particle text morphing, cursor-repulsion physics, and built-in visual effects across ES modules and standalone browser scripts.",
     highlights: [
-      "Simple API for live text updates, particle config, and custom animations.",
-      "Responsive mouse-interaction physics on HTML5 Canvas.",
-      "Bundled with Vite for ES module and browser-script usage.",
+      "500+ downloads on npm with zero runtime dependencies (~10 KB unpacked).",
+      "Simple API for live text morphing (setText), particle scattering (spread), and custom density.",
+      "Built-in animation effects (default, wave, pulse, blink, flicker) with mouse-repulsion physics.",
+      "Bundled with Vite for ES module and UMD browser-script usage.",
     ],
-    tech: ["JavaScript", "HTML Canvas", "Vite"],
+    tech: ["JavaScript", "HTML5 Canvas", "Vite", "npm"],
     image: null,
     link: { label: "npm", href: "https://www.npmjs.com/package/sand2text" },
+    secondaryLink: { label: "GitHub", href: "https://github.com/p1uma1/SandToText" },
   },
 ];
 
