@@ -923,6 +923,117 @@ button {
   font-size: 0.84rem;
 }
 
+/* Games Section */
+.games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.game-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 14px 34px -22px rgba(45, 32, 20, 0.16);
+}
+
+.game-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--linen);
+  box-shadow: 0 10px 26px -18px rgba(45, 32, 20, 0.25);
+}
+
+.game-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(26, 23, 21, 0.09);
+  pointer-events: none;
+}
+
+.game-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+
+.game-cover:hover img {
+  transform: scale(1.025);
+}
+
+.game-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.game-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  margin-bottom: 0.75rem;
+  border-radius: 999px;
+  background: var(--terracotta-soft);
+  border: 1px solid rgba(161, 61, 45, 0.2);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.game-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.game-title a {
+  transition: color 0.18s var(--ease);
+}
+
+.game-title a:hover {
+  color: var(--accent);
+}
+
+.game-summary {
+  margin: 0 0 0.9rem;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.game-tech {
+  margin: 0 0 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--forest);
+  font-weight: 500;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.2rem;
+}
+
 /* Experience & Education Ledger */
 .entry-list {
   display: flex;
@@ -1228,6 +1339,7 @@ button {
 @media (max-width: 920px) {
   .hero,
   .sand-showcase,
+  .game-card,
   .text-split,
   .story-split--photo-left,
   .story-split--photo-right {
@@ -1235,7 +1347,8 @@ button {
     gap: 1.85rem;
   }
 
-  .sand-showcase {
+  .sand-showcase,
+  .game-card {
     padding: 1.5rem;
   }
 
@@ -1326,9 +1439,15 @@ button {
     gap: 1.6rem;
   }
 
-  .sand-showcase {
+  .sand-showcase,
+  .game-card {
     padding: 1.15rem;
     gap: 1.25rem;
+  }
+
+  .game-summary {
+    font-size: 0.85rem;
+    line-height: 1.55;
   }
 
   .sand-canvas-wrap {

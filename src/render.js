@@ -1,4 +1,4 @@
-import { profile, featuredLibrary, projects, experience, education, stack } from "./data/portfolio.js";
+import { profile, featuredLibrary, projects, games, experience, education, stack } from "./data/portfolio.js";
 
 export function esc(value) {
   return String(value)
@@ -19,6 +19,7 @@ export function renderPageHtml() {
         <nav class="topnav" aria-label="Navigation">
           <a href="#sand2text">Sand2Text</a>
           <a href="#work">Work</a>
+          <a href="#games">Games</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
           <a href="${profile.cvUrl}" target="_blank" rel="noopener">CV </a>
@@ -262,6 +263,45 @@ export function renderPageHtml() {
           </div>
         </section>
 
+        <!-- Chapter 4: Games -->
+        <section class="block" id="games" aria-labelledby="games-heading">
+          <div class="block-head">
+            <h2 class="block-heading" id="games-heading">Games</h2>
+            <span class="block-note">Playable browser games</span>
+          </div>
+
+          <div class="games-list">
+            ${games
+              .map(
+                (g) => `
+              <article class="game-card">
+                <a
+                  class="game-cover"
+                  href="${g.link.href}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Play ${esc(g.title)} on itch.io"
+                >
+                  <img src="${g.image}" alt="${esc(g.title)} cover art" loading="lazy" decoding="async" />
+                </a>
+
+                <div class="game-body">
+                  ${g.badge ? `<span class="game-badge">${esc(g.badge)}</span>` : ""}
+                  <h3 class="game-title">
+                    <a href="${g.link.href}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a>
+                  </h3>
+                  <p class="game-summary">${esc(g.summary)}</p>
+                  <p class="game-tech">${esc(g.tech.join(" · "))}</p>
+                  <div class="game-actions">
+                    <a class="cv-pill" href="${g.link.href}" target="_blank" rel="noopener noreferrer">${esc(g.link.label)}</a>
+                  </div>
+                </div>
+              </article>`
+              )
+              .join("")}
+          </div>
+        </section>
+
         <!-- Chapter 3: How I Build & Stack -->
         <section class="block block--tinted" id="approach" aria-labelledby="approach-heading">
           <div class="text-split">
@@ -411,6 +451,7 @@ export function renderPageHtml() {
       <nav class="drawer-nav">
         <a href="#sand2text" data-drawer-link>Sand2Text</a>
         <a href="#work" data-drawer-link>Work</a>
+        <a href="#games" data-drawer-link>Games</a>
         <a href="#approach" data-drawer-link>How I Build</a>
         <a href="#experience" data-drawer-link>Experience</a>
         <a href="#education" data-drawer-link>Education</a>

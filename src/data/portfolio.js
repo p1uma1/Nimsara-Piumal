@@ -165,6 +165,19 @@ export const projects = [
   },
 ];
 
+export const games = [
+  {
+    id: "christmas-runner",
+    title: "Christmas Runner",
+    badge: "",
+    summary:
+      "My first browser game, a festive 2D endless runner built from scratch with HTML, CSS, and vanilla JavaScript. Leap over snowy rocks and crates right in the browser.",
+    tech: ["HTML", "CSS", "Vanilla JS"],
+    image: asset("games/christmas-runner.webp"),
+    link: { label: "Play on itch.io", href: "https://p1uma1.itch.io/christmas-runner" },
+  },
+];
+
 export const experience = [
   {
     role: "Trainee Software Engineer",
